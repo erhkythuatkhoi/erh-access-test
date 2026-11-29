@@ -7,5 +7,6 @@
   "uiSha256": "4357dc6e6fc5c18064e698e023eab69766dcde012a7a0cbc072f7717d216b5ff",
   "bridgeSha256": "bf9ae4c194c49d4e0d403400f2f846a1a19569fd67273cab482f844e07e01080",
   "adapterSha256": "5642111696ae4e02c244e8464e05f0cb218964ea3898bf1fd8b1d32eb6450cfc",
-  "rpcCount": 84
+  "rpcCount": 84,
+  "releaseMode": "MANUAL_TEST_SOURCE"
 }
