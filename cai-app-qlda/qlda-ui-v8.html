@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="vi">
 <head>
-<meta name="qlda-pwa-build" content="qlda-f659ff8921d56182208b1df7">
-<script src="./ql-da-bridge-v8.js?v=qlda-f659ff8921d56182208b1df7"></script>
+<meta name="qlda-pwa-build" content="qlda-5c851fce0b7ec740e98ecb58">
+<script src="./ql-da-bridge-v8.js?v=qlda-5c851fce0b7ec740e98ecb58"></script>
 <meta charset="utf-8">
 <meta name="qlvh-master-version" content="MASTER_TEST_20261127_V3_BC02">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -2307,7 +2307,7 @@ body.preview-compact #application .stat-card.pj19-stat{min-height:63px;padding:7
   body:has(#page-kt01.active) #kt01-qlda-state{display:none!important}
 }
 </style>
-<style id="KT01_NATIVE_V13_BOOT_GUARD">#application #kt01-native-host.kt01-boot-pending{pointer-events:none}</style>
+<style id="KT01_NATIVE_V13_BOOT_GUARD">#application #kt01-native-host.kt01-boot-pending{pointer-events:none}#application #kt01-native-host.kt01-r6-scope-blocked{display:none!important}</style>
 </head>
 <body class="preview-compact">
 <!-- Icon sprite; no network/CDN dependencies -->
@@ -8636,7 +8636,7 @@ h1, h2, h3, h4, h5, h6, p, small, label, span, div, b, strong {
                  </label>
                  <button class="btn outline sm" id="list-clear" type="button">Bỏ lọc</button>
                </div>
-               <div class="kt01-report-list-foot"><span id="list-count">Đang tải danh sách...</span><span>Cuộn dọc để tải thêm, không phân trang</span></div>
+               <div class="kt01-report-list-foot"><span id="list-count">Đang tải danh sách...</span><span>KT01 R6 · Cuộn dọc để tải thêm, không phân trang</span></div>
              </div>
              <div id="list-scroll" class="table-wrap kt01-report-list-scroll" tabindex="0">
                <table class="table kt01-report-list-table">
@@ -9205,7 +9205,7 @@ window.__KT01_NATIVE_INIT=function(document,window,google){
   const pending=Promise.resolve().then(calls[kind]).then(value=>{
    const r=mustOk(value);
    if(seq!==ktFastLoad.seq||pid!==st.project)return false;
-   if(kind==='catalog'){st.topics=r.data?.topics||[];fillTopics();}
+   if(kind==='catalog'){st.topics=r.data?.topics||[];fillTopics();renderList();}
    if(kind==='dashboard'){st.dashboard=r.data;dashboardPaint();renderHomeRecent();}
    if(kind==='list'){st.list=r.items||[];st.cursor=r.cursor;st.loadedOnce=true;renderList();}
    ktFastLoad.done[kind]=true;
@@ -9214,7 +9214,7 @@ window.__KT01_NATIVE_INIT=function(document,window,google){
   }).catch(err=>{
    if(seq===ktFastLoad.seq&&pid===st.project){
     console.warn('[KT01 PERF V11]',kind,'FAILED',String(err?.message||err).slice(0,80));
-    const visible=(kind==='dashboard'&&st.page==='home')||(kind==='list'&&['list','report'].includes(st.page))||(kind==='catalog'&&st.page==='form');
+    const visible=(kind==='dashboard'&&st.page==='home')||(kind==='list'&&['list','report'].includes(st.page))||(kind==='catalog'&&['form','list','report'].includes(st.page));
     if(visible)notify('Không tải được '+({dashboard:'Tổng quan',list:'Danh sách phiếu',catalog:'Danh mục chuyên đề'}[kind])+': '+errMsg(err),true);
     if(kind==='list')$('list-loading').textContent='Không tải được danh sách. Chọn lại menu để thử tải.';
    }
@@ -9232,12 +9232,12 @@ window.__KT01_NATIVE_INIT=function(document,window,google){
   setTimeout(()=>{
    if(seq!==ktFastLoad.seq||st.project!==pid||st.page!==id||!st.token)return;
    if(id==='home')void ktFastFetch('dashboard'); // V13: zero hidden KT01_LIST requests on Home.
-   else if(id==='list'||id==='report')void ktFastFetch('list'); // report dropdown uses list topic codes.
+   else if(id==='list'||id==='report'){void ktFastFetch('list');void ktFastFetch('catalog');} // R6: names and filter choices, one guarded catalogue request per project.
    else if(id==='form')void ktFastFetch('catalog');
   },0);
  }
  function applyStats(){const s=st.statData||{};$('st-total').textContent=s.records??'—';$('st-draft').textContent=s.draft??'—';$('st-submitted').textContent=s.submitted??'—';}
- function fillTopics(){const options=st.topics.map(t=>`<option value="${esc(t.code)}">${esc(t.code)} – ${esc(t.name)}</option>`).join('');$('f-topic').innerHTML='<option value="">Chọn chuyên đề...</option>'+options;$('catalog-select').innerHTML=options;$('catalog-count').textContent=st.topics.length+' chuyên đề';}
+ function fillTopics(){const formTopic=$('f-topic'),catalogTopic=$('catalog-select');const selected=formTopic.value||(st.current.id?st.current.topicCode:'')||'',catalogSelected=catalogTopic.value;const options=st.topics.map(t=>`<option value="${esc(t.code)}">${esc(t.code)} – ${esc(t.name)}</option>`).join('');formTopic.innerHTML='<option value="">Chọn chuyên đề...</option>'+options;if(st.topics.some(t=>t.code===selected))formTopic.value=selected;catalogTopic.innerHTML=options;if(st.topics.some(t=>t.code===catalogSelected))catalogTopic.value=catalogSelected;$('catalog-count').textContent=st.topics.length+' chuyên đề';}
  function newForm(){st.current={id:'',rev:0,state:'DRAFT',answers:{}};st.changed=new Set();st.metaDirty=false;$('form-title').textContent='Phiếu kiểm tra mới';$('form-state').textContent='NHÁP';for(const id of ['f-building','f-area','f-location','f-plan','f-minutes','f-notes','f-bql-rep'])$(id).value='';st.plans=[];st.plansTopic='';st.planPendingId='';st.planRequest++;st.planUserSelected=false;renderPlanOptions('');$('f-date').value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);$('f-mode').value='Tại chỗ';$('f-topic').value='';st.topicItems=[];renderBqlRep('');renderChecks();setFormReadOnly();page('form');}
  async function topicChanged(){const code=$('f-topic').value;if(!code){st.topicItems=[];st.plans=[];st.planRequest++;st.planUserSelected=false;renderPlanOptions('');renderChecks();return;}if(st.current.id&&code!==st.current.topicCode){notify('Không đổi chuyên đề của phiếu đã lưu; tạo phiếu mới để chọn chuyên đề khác.',true);$('f-topic').value=st.current.topicCode||'';return;}st.planUserSelected=false;void loadPlans('');const seq=++st.requestSeq,t=performance.now();
   // V15: do not misreport a slow checklist RPC as an empty checklist.
@@ -9716,7 +9716,8 @@ window.__KT01_NATIVE_INIT=function(document,window,google){
     $('list-scope').textContent='Dự án: '+(st.projects.find(p=>p.id===st.project)?.name||'—')+' · DB KT01 DEV';
     $('list-more').classList.toggle('hidden',!st.cursor);$('list-more').disabled=!!st.listBusy;
     const extra=st.cursor?' · Còn phiếu chưa tải; thống kê và lọc trên dữ liệu đã tải':'';
-    $('list-count').textContent=st.loadedOnce?`Hiển thị ${filtered.length}/${items.length} phiếu đã tải${extra}`:'Đang tải danh sách phiếu...';
+    const projectLabel=st.projects.find(p=>p.id===st.project)?.name||st.project||'—';
+    $('list-count').textContent=st.loadedOnce?`Dự án: ${projectLabel} · Hiển thị ${filtered.length}/${items.length} phiếu đã tải${extra}`:`Dự án: ${projectLabel} · Đang tải danh sách phiếu...`;
   }
   function renderReportList(){
     const items=st.list||[],topics=st.topics?.length?st.topics:
@@ -9878,7 +9879,7 @@ function renderReport(){
   $('home-recent-all').addEventListener('click',()=>page('list'));
   $('home-actions').addEventListener('click',e=>{const b=e.target.closest('button[data-quick]');if(!b)return;if(b.dataset.quick==='form'){if(!st.canEdit)return notify('Tài khoản không có quyền lập phiếu KT01.',true);newForm();}else page(b.dataset.quick);});
   $('home-recent-rows').addEventListener('click',e=>{const b=e.target.closest('button[data-recent-open]');if(b)openRecord(b.dataset.recentOpen);});
-  $('btn-back').addEventListener('click',()=>{if(st.changed.size||st.metaDirty){if(!confirm('Có dữ liệu chưa lưu. Quay lại?'))return;}page('list')});$('btn-complete').addEventListener('click',completeCheck);$('btn-preview').addEventListener('click',()=>{if(!st.current.id)return notify('Lưu phiếu trước khi xem trước.',true);st.reportReturnPage='form';page('report',true)});$('btn-last-save').addEventListener('click',save);$('btn-outbox').addEventListener('click',async()=>{try{const r=mustOk(await rpc('KT01_OUTBOX_STATUS',st.token,st.project));$('outbox-note').textContent='Hàng đợi chờ adapter: '+r.items.length+' yêu cầu. Chưa ghi sang XL02.';}catch(e){notify(errMsg(e),true)}});$('btn-refresh').addEventListener('click',()=>reloadProject().then(()=>notify('Đã làm mới dữ liệu.')).catch(e=>notify(errMsg(e),true)));$('btn-save').addEventListener('click',save);$('btn-submit').addEventListener('click',submit);$('btn-view-report').addEventListener('click',()=>{if(!st.current.id)return notify('Lưu phiếu trước khi xem biên bản.',true);st.reportReturnPage='form';page('report',true)});$('btn-print').addEventListener('click',()=>kt01PrintDocument('report'));
+  $('btn-back').addEventListener('click',()=>{if(st.changed.size||st.metaDirty){if(!confirm('Có dữ liệu chưa lưu. Quay lại?'))return;}page('list')});$('btn-complete').addEventListener('click',completeCheck);$('btn-preview').addEventListener('click',()=>{if(!st.current.id)return notify('Lưu phiếu trước khi xem trước.',true);st.reportReturnPage='form';page('report',true)});$('btn-last-save').addEventListener('click',save);$('btn-outbox').addEventListener('click',async()=>{try{const r=mustOk(await rpc('KT01_OUTBOX_STATUS',st.token,st.project));$('outbox-note').textContent='Hàng đợi chờ adapter: '+r.items.length+' yêu cầu. Chưa ghi sang XL02.';}catch(e){notify(errMsg(e),true)}});$('btn-refresh').addEventListener('click',()=>{const currentPage=st.page,pid=st.project;if(['list','report'].includes(currentPage)&&st.reportMode!=='detail'){reloadProject().then(async()=>{if(pid!==st.project||currentPage!==st.page)return;const ok=await Promise.all([ktFastFetch('list'),ktFastFetch('catalog')]);if(pid===st.project&&ok.every(Boolean))notify('Đã làm mới dữ liệu.');}).catch(e=>notify(errMsg(e),true));return;}reloadProject().then(()=>notify('Đã làm mới dữ liệu.')).catch(e=>notify(errMsg(e),true));});$('btn-save').addEventListener('click',save);$('btn-submit').addEventListener('click',submit);$('btn-view-report').addEventListener('click',()=>{if(!st.current.id)return notify('Lưu phiếu trước khi xem biên bản.',true);st.reportReturnPage='form';page('report',true)});$('btn-print').addEventListener('click',()=>kt01PrintDocument('report'));
   $('btn-report-back-top').addEventListener('click',reportBack);
   $('btn-report-close-top').addEventListener('click',reportClose);
   $('kt01-report-controls').addEventListener('click',e=>{
@@ -10017,31 +10018,39 @@ function renderReport(){
  async function activate(){
   if(!authorized()||!page.classList.contains('active'))return;
   nav.hidden=false;parentNav.setAttribute('aria-expanded','true');
-  const sess=token();
-  if(loading)return;
+  const sess=token(),requested=project();
+  if(loading){const current=window.KT01_NATIVE_MODULE?.status?.().project;if(requested&&current!==requested){nativeHost.classList.add('kt01-r6-scope-blocked');mark('Đang đồng bộ dự án KT01...');}return;}
+  loading=true;
   try{
    const module=ensureNative();
+   if(requested&&module.status().project!==requested)nativeHost.classList.add('kt01-r6-scope-blocked');
    if(currentSession!==sess){
     if(currentSession)module.reset();
     ready=false;currentSession=sess;
    }
    if(!ready){
-    loading=true;
     nativeHost.classList.add('kt01-boot-pending');
     module.prepareShell(pending); // first paint without waiting for Spreadsheet RPC
     mark('Đang xác thực quyền KT01; số liệu sẽ tự cập nhật...');
     console.info('[KT01 PERF V13] SHELL_READY',Math.round(performance.now())+'ms','no-network');
     const version=++epoch;
-    await module.boot(project(),pending);
-    if(version!==epoch||!authorized())return;
-    ready=true;lastProject=project();
-   }else if(project()!==lastProject){
-    lastProject=project();
-    await module.project(lastProject);
+    await module.boot(requested,pending);
+    if(version!==epoch||!authorized()||token()!==sess)return;
+    ready=true;lastProject=requested;
    }
-   if(!authorized())return;
-   nativeHost.classList.toggle('kt01-parent-specific',!!project());
-   nativeHost.classList.remove('kt01-boot-pending');
+   // R6: compare actual module scope, not an optimistically stored project.
+   if(!authorized()||token()!==sess||!page.classList.contains('active')||project()!==requested)return;
+   if(requested!==lastProject||(requested&&module.status().project!==requested)){
+    await module.project(requested);
+   }
+   if(!authorized()||token()!==sess||!page.classList.contains('active')||project()!==requested)return;
+   if(requested&&module.status().project!==requested){
+    nativeHost.classList.add('kt01-r6-scope-blocked');
+    mark('KT01 chưa đồng bộ đúng dự án. Chọn lại dự án hoặc Danh sách phiếu để thử lại. Nếu có phiếu chưa lưu, chọn lại dự án cũ để xử lý.');return;
+   }
+   lastProject=requested;
+   nativeHost.classList.toggle('kt01-parent-specific',!!requested);
+   nativeHost.classList.remove('kt01-boot-pending','kt01-r6-scope-blocked');
    module.open(pending);
    mark('',false);
   }catch(e){
@@ -10069,19 +10078,19 @@ function renderReport(){
     mark('KT01 không khởi tạo được: '+errorText+' | Không gọi được KT01_QLDA_DIAG_V10 ('+why+'). Kiểm tra phiên bản /exec.');
    }
   }
-  finally{loading=false;}
+  finally{loading=false;if(authorized()&&page.classList.contains('active')&&(project()!==requested||token()!==sess))queueMicrotask(sync);}
  }
  function sync(){
   const active=page.classList.contains('active');
   if(!active)return;
   const allow=authorized();nav.hidden=!allow;parentNav.setAttribute('aria-expanded',String(allow));
-  if(!allow){mark('Chưa có quyền truy cập Kiểm tra khối hoặc phiên đăng nhập đã hết hạn.');return;}
+  if(!allow){nativeHost.classList.add('kt01-r6-scope-blocked');mark('Chưa có quyền truy cập Kiểm tra khối hoặc phiên đăng nhập đã hết hạn.');return;}
   void activate();
  }
  function reset(){
   epoch++;ready=false;loading=false;lastProject='';currentSession='';pending='home';
   try{window.KT01_NATIVE_MODULE?.reset();}catch(_){}
-  nativeHost.classList.remove('kt01-boot-pending');
+  nativeHost.classList.remove('kt01-boot-pending');nativeHost.classList.add('kt01-r6-scope-blocked');
   mark('Chọn Khối kiểm tra để mở.');
  }
  nav.addEventListener('click',e=>{
