@@ -1,62 +1,30 @@
 <!doctype html>
-<!--
-==============================================================================
-ERH – QUẢN LÝ VẬN HÀNH DỰ ÁN / QLDA PWA LAUNCHER
-PHIÊN BẢN : QLDA_PWA_V9_LIVE_EXEC_20261130
-NGÀY SỬA   : 30/11/2026
-NỘI DUNG  : Khắc phục EXE/PWA mở giao diện tĩnh qlda-ui-v8.html đã cũ.
-            Chuyển thẳng tới Web App Apps Script /exec đang triển khai.
-            Không phụ thuộc version.json / MANUAL_TEST_SOURCE / UI snapshot.
-GIỮ NGUYÊN: GS, CSDL, phân quyền, KT01, XL02, BC02, HS12, các bộ cài khác.
-PHẠM VI   : Chỉ cai-app-qlda/pwa-start.html (trên nhánh Git QLDA).
-LƯU Ý     : /exec thuộc tên miền Google, ngoài phạm vi PWA của GitHub Pages.
-            Chrome/Edge có thể mở Web App bên ngoài cửa sổ độc lập (thẻ trình duyệt).
-TRẠNG THÁI: TEST – Chưa kiểm tra thực tế từ icon/EXE.
-==============================================================================
--->
-<html lang="vi">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0873c3">
-  <meta name="erh-qlda-pwa-version" content="QLDA_PWA_V9_LIVE_EXEC_20261130">
-  <title>ERH – QUẢN LÝ DỰ ÁN</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; padding: 20px; min-height: 100dvh; display: grid;
-      place-items: center; background: #f4f7fb; color: #173f67;
-      font: 15px/1.5 system-ui, 'Segoe UI', Arial, sans-serif; }
-    main { max-width: 500px; text-align: center; }
-    a { display: inline-block; background: #086bb0; color: #fff;
-      border-radius: 9px; padding: 12px 18px; font-weight: 700; text-decoration: none; }
-    .note { color: #60788e; font-size: 12px; }
-  </style>
-</head>
-<body>
-  <main>
-    <h2>ERH – QUẢN LÝ VẬN HÀNH DỰ ÁN</h2>
-    <p id="status" role="status">Đang mở phiên bản QLDA TEST từ Apps Script…</p>
-    <p><a id="open" href="https://script.google.com/macros/s/AKfycbyrOEdLZ84ATNnGTiu6XgAJbu1n59Gy7cLZ_byd7_OqTL8OZPrhsKdO-axQ-z03UcJqfA/exec">Mở QLDA TEST</a></p>
-    <p class="note">Bộ khởi động V9 · 30/11/2026</p>
-  </main>
-  <script>
-    (function () {
-      'use strict';
-      const TARGET = 'https://script.google.com/macros/s/AKfycbyrOEdLZ84ATNnGTiu6XgAJbu1n59Gy7cLZ_byd7_OqTL8OZPrhsKdO-axQ-z03UcJqfA/exec';
-      const STATUS = document.getElementById('status');
-      const OK_PATH = '/erh-access-test/cai-app-qlda/pwa-start.html';
-      if (location.origin !== 'https://erhkythuatkhoi.github.io' ||
-          location.pathname !== OK_PATH) {
-        STATUS.textContent = 'Sai đường dẫn bộ khởi động QLDA. Vui lòng mở bằng liên kết cài đặt chính thức.';
-        return;
-      }
-      if (navigator.onLine === false) {
-        STATUS.textContent = 'Thiết bị đang ngoại tuyến. Kết nối Internet rồi nhấn Mở QLDA TEST.';
-        return;
-      }
-      // Không dùng qlda-ui-v8.html: luôn mở Web App Apps Script hiện hành.
-      window.location.replace(TARGET);
-    })();
-  </script>
-</body>
-</html>
+<!-- ERH QLDA | PWA V10 | 30/11/2026
+     Mở giao diện Git mới được tạo từ Index V31 (KHÔNG lấy lại UI V8 cũ).
+     Không hiển thị banner Apps Script; kiểm tra SHA-256 trước khi mở.
+     Chỉ TEST: chưa xác nhận toàn bộ RPC cầu nối cũ. -->
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0873c3"><title>ERH – QUẢN LÝ DỰ ÁN</title>
+<style>body{font:15px/1.5 Segoe UI,Arial,sans-serif;color:#123b65;background:#f4f7fb;display:grid;place-items:center;min-height:100dvh;margin:0;text-align:center}main{max-width:500px;padding:25px}a{color:#086bb0;font-weight:700}small{color:#617d92}</style></head><body><main><p id="status">Đang kiểm tra và mở QLDA TEST đồng bộ giao diện...</p><p id="fallback" hidden><a id="open" href="./qlda-ui-v8.html">Mở giao diện QLDA</a></p><small>QLDA Git V10 · TEST, chưa chốt PASS</small></main>
+<script>
+(async()=>{'use strict';
+const root='/erh-access-test/cai-app-qlda/',status=document.getElementById('status'),fallback=document.getElementById('fallback');
+if(location.origin!=='https://erhkythuatkhoi.github.io'||location.pathname!==root+'pwa-start.html'){
+ status.textContent='Sai địa chỉ bộ khởi động QLDA.';fallback.hidden=false;return;
+}
+try{
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),18000);
+ try{
+  const vUrl=new URL('./version.json',location.href);vUrl.searchParams.set('_',Date.now());
+  const vResp=await fetch(vUrl,{cache:'no-store',signal:controller.signal});if(!vResp.ok)throw Error('VERSION_HTTP_'+vResp.status);
+  const v=await vResp.json();
+  if(v.schema!==1||v.app!=='ERH_QLVH_DU_AN_TEST'||v.releaseMode!=='GIT_SOURCE_SYNC_TEST'||!/^qlda-[0-9a-f]{24}$/.test(v.release)||! /^[0-9a-f]{64}$/.test(v.uiSha256))throw Error('RELEASE_INVALID');
+  const ui=new URL('./qlda-ui-v8.html',location.href);ui.searchParams.set('v',v.release);
+  const res=await fetch(ui,{cache:'no-store',signal:controller.signal});if(!res.ok)throw Error('UI_HTTP_'+res.status);
+  const bytes=await res.arrayBuffer();
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+  if(hash!==v.uiSha256)throw Error('UI_VERSION_MISMATCH');
+  location.replace(ui.href);
+ }finally{clearTimeout(timeout)}
+}catch(err){status.textContent='Phiên bản giao diện chưa đồng bộ: '+String(err.message||err);fallback.hidden=false;document.getElementById('open').textContent='Mở bản TEST để kiểm tra';}
+})();
+</script></body></html>

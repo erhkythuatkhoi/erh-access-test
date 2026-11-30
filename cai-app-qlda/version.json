@@ -1,12 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-345deeb1bd31153ac0571dc3",
+  "release": "qlda-3c7d78416c65b919fc043ec6",
+  "sourceAppBuild": "QLDA_KT01_V31_RESTORE_PASSED_PRINT_20261130",
+  "uiSha256": "3c7d78416c65b919fc043ec6e04f9506925f0fe284b5d932d7a092c77a73d606",
+  "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "indexSha256": "345deeb1bd31153ac0571dc371aee2e9ae0e0100f35894e62d1754e07df61b62",
-  "uiSha256": "9c8dfc29072f890e04b680094a00063c9fbf216993b36a2ff4e5092c49ca498a",
-  "bridgeSha256": "bf9ae4c194c49d4e0d403400f2f846a1a19569fd67273cab482f844e07e01080",
-  "adapterSha256": "5642111696ae4e02c244e8464e05f0cb218964ea3898bf1fd8b1d32eb6450cfc",
-  "rpcCount": 84,
-  "releaseMode": "MANUAL_TEST_SOURCE"
+  "note": "Git UI rebuilt from V31 full Index. Server Apps Script version NOT verified. Bridge V8 unchanged; test all RPCs before production."
 }
