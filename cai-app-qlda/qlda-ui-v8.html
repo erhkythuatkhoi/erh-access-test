@@ -8636,7 +8636,7 @@ h1, h2, h3, h4, h5, h6, p, small, label, span, div, b, strong {
                  </label>
                  <button class="btn outline sm" id="list-clear" type="button">Bỏ lọc</button>
                </div>
-               <div class="kt01-report-list-foot"><span id="list-count">Đang tải danh sách...</span><span>KT01 R6 · Cuộn dọc để tải thêm, không phân trang</span></div>
+               <div class="kt01-report-list-foot"><span id="list-count">Đang tải danh sách...</span><span>KT01 R7 · Cuộn dọc để tải thêm, không phân trang</span></div>
              </div>
              <div id="list-scroll" class="table-wrap kt01-report-list-scroll" tabindex="0">
                <table class="table kt01-report-list-table">
@@ -9678,12 +9678,13 @@ window.__KT01_NATIVE_INIT=function(document,window,google){
     $('list-scroll').scrollTop=0;renderInspectionList();
   }
   function renderInspectionList(){
-    const items=st.list||[],topics=st.topics?.length?st.topics:
-      [...new Set(items.map(r=>r.topicCode).filter(Boolean))].map(code=>({code,name:items.find(r=>r.topicCode===code)?.topicName||''})),
-      topicSelect=$('list-topic');
+    const items=st.list||[],topicMap=new Map();
+    (st.topics||[]).forEach(t=>{if(t.code)topicMap.set(t.code,{code:t.code,name:t.name||''});});
+    items.forEach(r=>{if(r.topicCode){const previous=topicMap.get(r.topicCode);topicMap.set(r.topicCode,{code:r.topicCode,name:r.topicName||previous?.name||''});}});
+    const topics=[...topicMap.values()],topicTitle=r=>r.topicName||topicMap.get(r.topicCode)?.name||'',topicSelect=$('list-topic');
     if(!topicSelect)return;
     const selectedTopic=topicSelect.value;
-    topicSelect.innerHTML='<option value="">Tất cả chuyên đề</option>'+topics.map(t=>`<option value="${esc(t.code)}">${esc(t.code+' – '+(t.name||''))}</option>`).join('');
+    topicSelect.innerHTML='<option value="">Tất cả chuyên đề</option>'+topics.map(t=>`<option value="${esc(t.code)}">${esc(t.code+(t.name?' – '+t.name:''))}</option>`).join('');
     topicSelect.value=topics.some(t=>t.code===selectedTopic)?selectedTopic:'';
     const search=String($('list-search').value||'').trim().toLocaleLowerCase('vi');
     const topic=topicSelect.value,date=$('list-date').value;
@@ -9702,12 +9703,12 @@ window.__KT01_NATIVE_INIT=function(document,window,google){
       const matchStatus=chosen==='all'||status===chosen;
       const matchTopic=!topic||r.topicCode===topic;
       const matchDate=!date||kt01ReportIsoDate(r.date)===date;
-      const info=[r.id,r.topicCode,r.topicName,topics.find(t=>t.code===r.topicCode)?.name,r.building,r.area,r.location].join(' ').toLocaleLowerCase('vi');
+      const info=[r.id,r.topicCode,topicTitle(r),r.building,r.area,r.location].join(' ').toLocaleLowerCase('vi');
       return matchStatus&&matchTopic&&matchDate&&(!search||info.includes(search));
     });
     const originalPosition=new Map(items.map((r,i)=>[r.id,i+1]));
     $('list-rows').innerHTML=filtered.map(r=>{
-      const category=reportStateCategory(r.state),title=st.topics.find(t=>t.code===r.topicCode)?.name||r.topicName||'';
+      const category=reportStateCategory(r.state),title=topicTitle(r);
       const dateText=kt01ReportDate(r.date);
       return `<tr><td>${originalPosition.get(r.id)}</td><td class="code">${esc(r.id)}</td><td>${esc(dateText)}</td><td><b>${esc(r.topicCode||'')}</b>${title?'<div class="muted">'+esc(title)+'</div>':''}</td><td>${esc([r.building,r.area,r.location].filter(Boolean).join(' / ')||'—')}</td><td><span class="pill ${category==='DRAFT'?'pending':category==='ISSUED'?'done':''}">${esc(reportStateLabel(r.state))}</span></td><td>${esc(kt01ReportDate(r.updatedAt?.slice(0,10)||''))}</td><td><button class="btn sm" type="button" data-open="${esc(r.id)}">Xem</button>${kt01R3DeleteButton(r)}</td></tr>`;
     }).join('');
