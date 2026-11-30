@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-7614b9e8281ec04de9216c32",
+  "release": "qlda-f659ff8921d56182208b1df7",
   "deployedVersion": null,
-  "indexSha256": "7614b9e8281ec04de9216c32d91160acbe17369b0a5c854977428a58eb988fb4",
-  "uiSha256": "825ceffe08c71b486e005c90bbdbada4605160365d81b36b8138c5558b6f27e2",
+  "indexSha256": "f659ff8921d56182208b1df773c381675b02fa36d85161fe1da383e658d15251",
+  "uiSha256": "13d58f8197fd5bcc00291b6392064714cf5ff20db6f3257d07d32b95137974a4",
   "bridgeSha256": "bf9ae4c194c49d4e0d403400f2f846a1a19569fd67273cab482f844e07e01080",
   "adapterSha256": "5642111696ae4e02c244e8464e05f0cb218964ea3898bf1fd8b1d32eb6450cfc",
   "rpcCount": 84,
