@@ -1934,7 +1934,8 @@ window.ERH_T4_BC33_ORIGINAL_INFO={version:'V17.1_ORIGINAL_UI_DATA',source:'TAB2 
       if(serverTimer!==null)clearTimeout(serverTimer);
       pumpTimer=null;serverTimer=null;rpcQueue.length=0;readInFlight.clear();staticReads.clear();writeInFlight.clear();rpcErrors.clear();
     }
-    const GV_READBATCH_DISABLE_R1=true; // GitHub TEST only: bypass failing readBatch; preserve writes.['APP_WEB_bootstrap','APP_WEB_getAssignmentSources','APP_GIAOVIEC_getMyTasks','APP_BAOCAO_getMyHistory','APP_DASHBOARD_getSummary','APP_GIAOVIEC_V5_getSourceMap','APP_GIAOVIEC_V5_getTaskForEdit','APP_DIADIEM_getAll','ERH_V8_myAssignments','ERH_V9_getTask','ERH_V9_canEditCatalog','ERH_GV14_unassignedPlans','ERH_GV14_runtimeReadOnlyV11410','ERH_CTD_list','ERH_CT_getDetails','ERH_BC33_getCompleted','ERH_BC33_listCompleted']);
+    const GV_READBATCH_DISABLE_R3=true;
+    const batchMethods=new Set(['APP_WEB_bootstrap','APP_WEB_getAssignmentSources','APP_GIAOVIEC_getMyTasks','APP_BAOCAO_getMyHistory','APP_DASHBOARD_getSummary','APP_GIAOVIEC_V5_getSourceMap','APP_GIAOVIEC_V5_getTaskForEdit','APP_DIADIEM_getAll','ERH_V8_myAssignments','ERH_V9_getTask','ERH_V9_canEditCatalog','ERH_GV14_unassignedPlans','ERH_GV14_runtimeReadOnlyV11410','ERH_CTD_list','ERH_CT_getDetails','ERH_BC33_getCompleted','ERH_BC33_listCompleted']);
     const readMethods=new Set([...batchMethods,'APP_BAOCAO_getMyDailyReport','ERH_BC33_viewCompleted','ERH_BC_V3_pending']);
     const staticMethods=new Set(['APP_WEB_getAssignmentSources','APP_GIAOVIEC_V5_getSourceMap','APP_DIADIEM_getAll','APP_GIAOVIEC_getMyTasks','ERH_V8_myAssignments','APP_DASHBOARD_getSummary','ERH_GV14_unassignedPlans','ERH_BC33_getCompleted','ERH_BC33_listCompleted']);
     const perf03Seen=new Set();
@@ -2024,12 +2025,12 @@ window.ERH_T4_BC33_ORIGINAL_INFO={version:'V17.1_ORIGINAL_UI_DATA',source:'TAB2 
       // Never start a delayed write after its iframe can already have timed out.
       // V35: catalogue LIST is a read request, never a business write. Do not expire it as a queued write.
       if(writeMethods.has(first.method)&&!first.catalogList&&Date.now()-first.enqueuedAt>10000){reply(first,false,null,catalogMethods.has(first.method)?'Lệnh lưu danh mục chưa được gửi do hàng đợi quá tải. Kiểm tra trạng thái trước khi thử lại.':'Dữ liệu trước đó vẫn đang tải; chưa gửi yêu cầu Giao việc. Vui lòng thử lại sau khi tải xong.');scheduleRpc();return;}
-      if(!GV_READBATCH_DISABLE_R1&&batchMethods.has(first.method))while(jobs.length<12&&rpcQueue.length&&batchMethods.has(rpcQueue[0].method))jobs.push(rpcQueue.shift());
+      if(!GV_READBATCH_DISABLE_R3&&batchMethods.has(first.method))while(jobs.length<12&&rpcQueue.length&&batchMethods.has(rpcQueue[0].method))jobs.push(rpcQueue.shift());
       rpcActive=1;let settled=false;
       const finish=function(ok,value,error){
         if(settled)return;settled=true;
         if(serverTimer!==null)clearTimeout(serverTimer);serverTimer=null;
-        if(jobs.length===1&&(GV_READBATCH_DISABLE_R1||!batchMethods.has(first.method))){
+        if(jobs.length===1&&(GV_READBATCH_DISABLE_R3||!batchMethods.has(first.method))){
           if(!readMethods.has(first.method)&&!first.catalogList){rpcEpoch++;staticReads.clear();}
           reply(first,ok,value,error);
         }else if(ok&&value&&value.ok&&Array.isArray(value.results)&&value.results.length===jobs.length){
@@ -2042,7 +2043,7 @@ window.ERH_T4_BC33_ORIGINAL_INFO={version:'V17.1_ORIGINAL_UI_DATA',source:'TAB2 
       try{
         console.info('[ERH GV DIAG] server call:',first.method,'batchSize',jobs.length);
         const runner=google.script.run.withSuccessHandler(function(result){console.info('[ERH GV DIAG] server success:',first.method,'ok',!!(result&&result.ok));finish(true,result,'');}).withFailureHandler(function(e){console.error('[ERH GV DIAG] server failure:',first.method,String(e&&e.message||e));finish(false,null,String(e&&e.message||e));});
-        if(!GV_READBATCH_DISABLE_R1&&batchMethods.has(first.method))runner.ERH_TAB1_GV_DHT22_readBatch(jobs.map(function(j){return {method:j.method,args:j.args};}),rpcToken);
+        if(!GV_READBATCH_DISABLE_R3&&batchMethods.has(first.method))runner.ERH_TAB1_GV_DHT22_readBatch(jobs.map(function(j){return {method:j.method,args:j.args};}),rpcToken);
         else runner.ERH_TAB1_GV_DHT22_readSafe(first.method,first.args,rpcToken);
       }catch(e){finish(false,null,String(e&&e.message||e));}
     }
