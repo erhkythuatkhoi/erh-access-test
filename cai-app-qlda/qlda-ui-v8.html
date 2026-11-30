@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="vi">
 <head>
-<meta name="qlda-pwa-build" content="qlda-797e9edff3aac23889bf795f">
-<script src="./ql-da-bridge-v8.js?v=qlda-797e9edff3aac23889bf795f"></script>
+<meta name="qlda-pwa-build" content="qlda-7894195139022b9442cefc23">
+<script src="./ql-da-bridge-v8.js?v=qlda-7894195139022b9442cefc23"></script>
 <meta charset="utf-8">
 <meta name="qlvh-master-version" content="MASTER_TEST_20261127_V3_BC02">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -8474,10 +8474,12 @@ h1, h2, h3, h4, h5, h6, p, small, label, span, div, b, strong {
 /* KT01_BQL_REP_R1: 3 signatories; no change to V18 scroll or report filters. */
 #page-report #report-root .report .signatures.kt01-bql-rep-signatures{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;break-inside:avoid;page-break-inside:avoid}
 #page-report #report-root .kt01-bql-rep-signatures>div{min-width:0;overflow-wrap:anywhere}
-#page-report #report-root .kt01-bql-rep-name{font-weight:700;margin-top:28px;overflow-wrap:anywhere}
+/* KT01 R4: khoang trong ky tay cho ca 3 cot, ke ca dai dien chua co ten. */
+#page-report #report-root .kt01-bql-rep-signatures>div>.muted::after{content:"";display:block;height:90px}
+#page-report #report-root .kt01-bql-rep-name{font-weight:700;margin-top:0;overflow-wrap:anywhere}
 #page-report .kt01-report-inspector-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 16px;min-width:0}
 #page-report .kt01-report-inspector-line span{min-width:0;overflow-wrap:anywhere}
-@media print{#page-report #report-root .kt01-bql-rep-signatures{gap:6px!important}#page-report #report-root .kt01-bql-rep-name{margin-top:24px}}
+@media print{#page-report #report-root .kt01-bql-rep-signatures{gap:6px!important}#page-report #report-root .kt01-bql-rep-signatures>div>.muted::after{height:24mm}#page-report #report-root .kt01-bql-rep-name{margin-top:0}}
 /* KT01 V18-on-171054 | REPORT VIEWPORT SINGLE SCROLLER.
    Screen only, scoped to embedded report detail. No changes to data/API/print. */
 @media screen {
@@ -9206,7 +9208,25 @@ window.__KT01_NATIVE_INIT=function(document,window,google){
   if(!records.length){target.innerHTML=(st.loadedOnce||st.dashboard)?'<div class="recent-empty">Chưa có phiếu kiểm tra trong dự án này.</div>':'<div class="recent-empty">Đang tải các phiếu kiểm tra gần đây...</div>';return;}
   target.innerHTML=records.map(x=>{const state=x.state==='DRAFT'?'Nháp':x.state==='WAIT_CONFIRM'?'Chờ xác nhận':'Đã phát hành',tone=x.state==='DRAFT'?'':x.state==='WAIT_CONFIRM'?' pending':' done';return `<div class="recent-item"><div class="recent-copy"><strong>${esc(x.topicName||x.topicCode||x.id)}</strong><small>${esc(x.id)} · ${esc([x.building,x.area].filter(Boolean).join(' / ')||'Chưa xác định vị trí')} · ${esc(x.date||'')}</small></div><span class="pill${tone}">${state}</span><button class="quick-go" data-recent-open="${esc(x.id)}" type="button">Xem</button></div>`}).join('');
  }
- function renderList(){const rows=st.list||[];renderHomeRecent();$('list-rows').innerHTML=rows.map(x=>`<tr><td><b>${esc(x.id)}</b></td><td>${esc(x.date)}</td><td>${esc(x.topicCode)}</td><td>${esc([x.building,x.area].filter(Boolean).join(' / '))}</td><td><span class="pill ${x.state==='DRAFT'?'pending':'done'}">${x.state==='DRAFT'?'Nháp':'Đã phát hành'}</span></td><td>${esc(x.updatedAt?.slice(0,10)||'')}</td><td><button class="btn sm" type="button" data-open="${esc(x.id)}">Xem</button></td></tr>`).join('');$('list-empty').classList.toggle('hidden',rows.length>0||!st.loadedOnce);renderReportList();}
+ function kt01R3DeleteButton(r){return st.canEdit&&r.state==='DRAFT'&&r.canDelete===true?` <button class="btn sm outline" type="button" style="color:#b22d38;border-color:#e6bdc2" data-kt01-delete="${esc(r.id)}" ${st.kt01Deleting?'disabled':''}>Xóa nháp</button>`:'';}
+ async function kt01R3Delete(id){
+  if(st.busy||st.kt01Deleting||!st.canEdit)return;
+  const r=st.list.find(x=>x.id===id),pid=st.project,seq=st.requestSeq;
+  if(!r||r.state!=='DRAFT'||r.canDelete!==true)return;
+  if(!Number.isSafeInteger(Number(r.rev))||Number(r.rev)<1)return notify('Không xác định được phiên bản phiếu. Hãy làm mới danh sách.',true);
+  if(st.changed.size||st.metaDirty)return notify('Có thay đổi chưa lưu. Lưu hoặc bỏ thay đổi trước khi xóa nháp.',true);
+  if(!confirm('Xóa phiếu nháp '+id+'? Phiếu sẽ không còn hiển thị trong danh sách.'))return;
+  st.kt01Deleting=true;st.busy=true;renderList();
+  try{
+   const res=mustOk(await rpc('KT01_SAVE_DRAFT',st.token,{action:'DELETE_DRAFT',projectId:pid,id:id,rev:Number(r.rev),requestId:requestId()}));
+   if(res.state!=='DELETED'||res.id!==id||res.projectId!==pid)throw Error('KT01_DELETE_UNCONFIRMED');
+   if(pid!==st.project||seq!==st.requestSeq)return;
+   st.list=st.list.filter(x=>x.id!==id);st.cursor=null;renderList();
+   notify('Đã xóa phiếu nháp.');await refreshListAndStats();
+  }catch(e){if(pid===st.project){const code=String(e?.message||e);notify(code==='DRAFT_HAS_LINKS'?'Không thể xóa phiếu đã ghi nhận tồn tại hoặc có yêu cầu chuyển xử lý.':code==='KT01_DELETE_UNCONFIRMED'?'Chưa xác nhận xóa. Kiểm tra phiên bản máy chủ và làm mới danh sách.':errMsg(e),true);await refreshListAndStats();}}
+  finally{st.kt01Deleting=false;st.busy=false;renderList();setFormReadOnly();}
+ }
+ function renderList(){const rows=st.list||[];renderHomeRecent();$('list-rows').innerHTML=rows.map(x=>`<tr><td><b>${esc(x.id)}</b></td><td>${esc(x.date)}</td><td>${esc(x.topicCode)}</td><td>${esc([x.building,x.area].filter(Boolean).join(' / '))}</td><td><span class="pill ${x.state==='DRAFT'?'pending':'done'}">${x.state==='DRAFT'?'Nháp':'Đã phát hành'}</span></td><td>${esc(x.updatedAt?.slice(0,10)||'')}</td><td><button class="btn sm" type="button" data-open="${esc(x.id)}">Xem</button>${kt01R3DeleteButton(x)}</td></tr>`).join('');$('list-empty').classList.toggle('hidden',rows.length>0||!st.loadedOnce);renderReportList();}
  async function openRecord(id){
    const pid=st.project,seq=st.requestSeq,t=performance.now();
    try{
@@ -9630,7 +9650,7 @@ window.__KT01_NATIVE_INIT=function(document,window,google){
     $('report-list-rows').innerHTML=filtered.map(r=>{
       const category=reportStateCategory(r.state),title=st.topics.find(t=>t.code===r.topicCode)?.name||r.topicName||'';
       const dateText=kt01ReportDate(r.date);
-      return `<tr><td>${originalPosition.get(r.id)}</td><td class="code">${esc(r.id)}</td><td>${esc(dateText)}</td><td><b>${esc(r.topicCode||'')}</b>${title?'<div class="muted">'+esc(title)+'</div>':''}</td><td>${esc([r.building,r.area,r.location].filter(Boolean).join(' / ')||'—')}</td><td><span class="pill ${category==='DRAFT'?'pending':category==='ISSUED'?'done':''}">${esc(reportStateLabel(r.state))}</span></td><td>${esc(kt01ReportDate(r.updatedAt?.slice(0,10)||''))}</td><td><button class="btn sm" type="button" data-report-view="${esc(r.id)}">Xem</button></td></tr>`;
+      return `<tr><td>${originalPosition.get(r.id)}</td><td class="code">${esc(r.id)}</td><td>${esc(dateText)}</td><td><b>${esc(r.topicCode||'')}</b>${title?'<div class="muted">'+esc(title)+'</div>':''}</td><td>${esc([r.building,r.area,r.location].filter(Boolean).join(' / ')||'—')}</td><td><span class="pill ${category==='DRAFT'?'pending':category==='ISSUED'?'done':''}">${esc(reportStateLabel(r.state))}</span></td><td>${esc(kt01ReportDate(r.updatedAt?.slice(0,10)||''))}</td><td><button class="btn sm" type="button" data-report-view="${esc(r.id)}">Xem</button>${kt01R3DeleteButton(r)}</td></tr>`;
     }).join('');
     $('report-list-empty').classList.toggle('hidden',filtered.length!==0||!st.loadedOnce);
     $('report-list-empty').textContent=items.length?'Không có biên bản phù hợp bộ lọc.':'Chưa có biên bản thuộc dự án đang chọn.';
@@ -9771,13 +9791,13 @@ function renderReport(){
    }
   });
   $('kt01-report-controls').addEventListener('input',e=>{if(e.target.closest('#report-filter-search'))applyReportFilters()});
-  $('kt01-report-controls').addEventListener('change',e=>{if(e.target.closest('#report-filter-risk,#report-filter-due'))applyReportFilters()});$('f-topic').addEventListener('change',e=>{st.metaDirty=true;topicChanged()});['f-building','f-area','f-location','f-date','f-mode','f-plan','f-minutes','f-notes','f-bql-rep'].forEach(id=>$(id).addEventListener('change',()=>{st.metaDirty=true;if(id==='f-building')setArea();if(id==='f-area')setLocation();if(id==='f-plan')st.planUserSelected=true;if(id==='f-date')planAutoSelect();}));$('catalog-load').addEventListener('click',catalogLoad);$('catalog-select').addEventListener('change',renderCatalog);$('list-rows').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openRecord(b.dataset.open)});$('checklist-root').addEventListener('click',e=>{const em=e.target.closest('[data-emergency]');if(em){emergencySend(em.dataset.emergency);return;}const b=e.target.closest('[data-choice]');if(b)choice(b.dataset.choice,b.dataset.status)});$('checklist-root').addEventListener('input',e=>{const t=e.target.closest('[data-answer]');if(t&&t.tagName!=='SELECT')updateAnswer(t.dataset.answer,t.dataset.key,t.value)});$('checklist-root').addEventListener('change',e=>{const t=e.target.closest('[data-answer]');if(t){updateAnswer(t.dataset.answer,t.dataset.key,t.dataset.key==='costRequired'?(t.value===''?undefined:t.value==='true'):t.value)}});$('list-scroll').addEventListener('scroll',e=>{const t=e.target;if(t.scrollTop+t.clientHeight>=t.scrollHeight-160)moreRows()});
+  $('kt01-report-controls').addEventListener('change',e=>{if(e.target.closest('#report-filter-risk,#report-filter-due'))applyReportFilters()});$('f-topic').addEventListener('change',e=>{st.metaDirty=true;topicChanged()});['f-building','f-area','f-location','f-date','f-mode','f-plan','f-minutes','f-notes','f-bql-rep'].forEach(id=>$(id).addEventListener('change',()=>{st.metaDirty=true;if(id==='f-building')setArea();if(id==='f-area')setLocation();if(id==='f-plan')st.planUserSelected=true;if(id==='f-date')planAutoSelect();}));$('catalog-load').addEventListener('click',catalogLoad);$('catalog-select').addEventListener('change',renderCatalog);$('list-rows').addEventListener('click',e=>{const d=e.target.closest('[data-kt01-delete]');if(d){kt01R3Delete(d.dataset.kt01Delete);return;}const b=e.target.closest('[data-open]');if(b)openRecord(b.dataset.open)});$('checklist-root').addEventListener('click',e=>{const em=e.target.closest('[data-emergency]');if(em){emergencySend(em.dataset.emergency);return;}const b=e.target.closest('[data-choice]');if(b)choice(b.dataset.choice,b.dataset.status)});$('checklist-root').addEventListener('input',e=>{const t=e.target.closest('[data-answer]');if(t&&t.tagName!=='SELECT')updateAnswer(t.dataset.answer,t.dataset.key,t.value)});$('checklist-root').addEventListener('change',e=>{const t=e.target.closest('[data-answer]');if(t){updateAnswer(t.dataset.answer,t.dataset.key,t.dataset.key==='costRequired'?(t.value===''?undefined:t.value==='true'):t.value)}});$('list-scroll').addEventListener('scroll',e=>{const t=e.target;if(t.scrollTop+t.clientHeight>=t.scrollHeight-160)moreRows()});
    $('report-list-counters').addEventListener('click',e=>{const b=e.target.closest('[data-report-list-status]');if(b){st.reportListStatus=b.dataset.reportListStatus;renderReportList();}});
    $('report-list-search').addEventListener('input',renderReportList);
    $('report-list-topic').addEventListener('change',renderReportList);
    $('report-list-date').addEventListener('change',renderReportList);
    $('report-list-clear').addEventListener('click',reportListReset);
-   $('report-list-rows').addEventListener('click',e=>{const b=e.target.closest('[data-report-view]');if(b)openReportRecord(b.dataset.reportView)});
+   $('report-list-rows').addEventListener('click',e=>{const d=e.target.closest('[data-kt01-delete]');if(d){kt01R3Delete(d.dataset.kt01Delete);return;}const b=e.target.closest('[data-report-view]');if(b)openReportRecord(b.dataset.reportView)});
    $('report-list-scroll').addEventListener('scroll',e=>{const t=e.target;if(t.scrollTop+t.clientHeight>=t.scrollHeight-160)moreRows()});
   }
  kpBind();
