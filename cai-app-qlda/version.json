@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-d78a199676b5fd500dc1e3cc",
-  "sourceAppBuild": "QLDA_GIT_KT01_V48_PREVIEW_PRINT_NAME_20261201",
-  "uiSha256": "d78a199676b5fd500dc1e3cc3d73e3fa415d500d8b4b3ca8def69884fc000a29",
+  "release": "qlda-1cb84d8ed80ac2f141188fb5",
+  "sourceAppBuild": "KT01_V49_GOP_3_YEU_CAU_20261201",
+  "uiSha256": "1cb84d8ed80ac2f141188fb56bbc974b32b437bf06424d387922f0ccf67ac2a8",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "V48 KT01 only: preview signature equals print (three columns); omit employee code from displayed inspector/representative names. No backend data or bridge change. TEST."
+  "note": "KT01 V49 UI TEST: list topic names, Khối project actions subject to server ACL, draft delete creator metadata fallback. V48 layout preserved. Does not grant server-side permissions."
 }
