@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-3c7d78416c65b919fc043ec6",
-  "sourceAppBuild": "QLDA_KT01_V31_RESTORE_PASSED_PRINT_20261130",
-  "uiSha256": "3c7d78416c65b919fc043ec6e04f9506925f0fe284b5d932d7a092c77a73d606",
+  "release": "qlda-3b7d376f0730bbe6a53598a7",
+  "sourceAppBuild": "QLDA_GIT_ICON_V12_LIVE_EXEC_ROUTER_20261201",
+  "uiSha256": "3b7d376f0730bbe6a53598a76c226d576c4ab91be2c2f5c778afd361685c6625",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "Git UI rebuilt from V31 full Index. Server Apps Script version NOT verified. Bridge V8 unchanged; test all RPCs before production."
+  "note": "V12 static route only. Launch qlda-ui-v8.html -> active Apps Script /exec. Works with older V10 launcher that verifies SHA. Deployment source version must be checked on /exec."
 }
