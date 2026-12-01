@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-dc9967ec27caf553300ed451",
-  "sourceAppBuild": "QLDA_KT01_V52_CHOICE_PANELS_20261201",
-  "uiSha256": "dc9967ec27caf553300ed451d4c4b26fe929c54b804a7ef7d48c2926a88a3421",
+  "release": "qlda-01a1311c218f9a1532a8691f",
+  "sourceAppBuild": "KT01_V52_PASS_AUTH_V53_LOGIN_STABLE_20261201",
+  "uiSha256": "01a1311c218f9a1532a8691f7de2cea63b9b9d669967c2b702a951460bbf78a5",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "V52 - on PASS show measurement text area; on FAIL show existing finding fields and attachments. No KT01 server/schema change; preserve V50 draft delete and V48 report/print."
+  "note": "TEST: KT01 V52 preserved. AUTH V53 initial pageshow no longer clears typed password; prevent overlapping login. manifest start_url direct to GitHub UI to bypass launcher navigation."
 }

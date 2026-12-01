@@ -1,3 +1,4 @@
+<!-- QLDA KT01 V52 PASS + AUTH V53 TEST (01/12/2026): only pageshow password clearing and duplicate login submission guard; no KT01 changes. -->
 <!-- KT01 V52 TEST 2026-12-01: PASS shows input for measurement; FAIL shows existing finding + docs; removes V51 tab buttons; no GS/schema change. -->
 <!-- KT01 V51 TEST 2026-12-01: Tabs Ket qua kiem tra / Ton tai; attachments inside Ton tai. No persistence/schema/permission changes. -->
 <!--
@@ -2804,9 +2805,14 @@ body.preview-compact #application .stat-card.pj19-stat{min-height:63px;padding:7
     };
     // Browsers can restore a page with its JS state from back-forward cache.
     // A history navigation back to App Tổng must not silently restore access.
+    // AUTH V53: Initial pageshow may arrive after the user begins typing.
+    // Never erase an unfinished password on first page display.
+    // On back-forward-cache restore only, invalidate the old session as before.
     window.addEventListener('pageshow', event => {
-      pass.value = '';
-      if (event.persisted) window.ERH_AUTH_logout();
+      if (event.persisted) {
+        pass.value = '';
+        window.ERH_AUTH_logout();
+      }
     });
     // The code is editable directly, without a separate "Change employee" button.
     $('erh-show-pw').addEventListener('click', () => {
@@ -2824,6 +2830,8 @@ body.preview-compact #application .stat-card.pj19-stat{min-height:63px;padding:7
     }
     $('erh-login-form').addEventListener('submit', event => {
       event.preventDefault();
+      // AUTH V53: prevent concurrent login submissions while the RPC is pending.
+      if (loginButton.disabled) return;
       const employeeCode = normalize(ma.value), password = pass.value;
       if (!employeeCode || !password) { message('erh-login-message', 'Vui lòng nhập mã nhân viên và mật khẩu.'); return; }
       loginButton.disabled = true; loginButton.textContent = 'ĐANG ĐĂNG NHẬP...';
