@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-a41929fa43732a74dc9b4739",
-  "sourceAppBuild": "QLDA_KT01_V51_CHECKLIST_TABS_20261201",
-  "uiSha256": "a41929fa43732a74dc9b47398f9c99d616ee6260c790c3f397f1014ade7ad08b",
+  "release": "qlda-dc9967ec27caf553300ed451",
+  "sourceAppBuild": "QLDA_KT01_V52_CHOICE_PANELS_20261201",
+  "uiSha256": "dc9967ec27caf553300ed451d4c4b26fe929c54b804a7ef7d48c2926a88a3421",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "V51 UI-only checklist tabs; preserves KT01 V50 delete draft and V48 print/signatures. Do not modify GS/DB/bridge/PWA."
+  "note": "V52 - on PASS show measurement text area; on FAIL show existing finding fields and attachments. No KT01 server/schema change; preserve V50 draft delete and V48 report/print."
 }
