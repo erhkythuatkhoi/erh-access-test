@@ -1,45 +1,48 @@
 <!doctype html>
 <!--
-ERH QLDA PWA LIVE EXEC V11 - 01/12/2026
-Mục tiêu: Khi mở icon QLDA, dùng Apps Script /exec đã Deploy,
-không mở giao diện GitHub qlda-ui-v8.html bản V31 cũ.
-Chỉ thay file cai-app-qlda/pwa-start.html, giữ nguyên PWA manifest/scope.
-Lưu ý: Chuyển sang Google khác origin, trình duyệt có thể mở ngoài cửa sổ PWA.
+QLDA PWA V13 - DIRECT EXEC, NO VISIBLE GITHUB SPLASH - 2026-12-01.
+Only replaces cai-app-qlda/pwa-start.html on GitHub Pages.
+Chrome's out-of-scope URL strip and Google's Apps Script banner are controlled by the platform, not this file.
 -->
 <html lang="vi">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0873c3">
-  <meta name="erh-qlda-pwa-version" content="QLDA_PWA_V11_LIVE_EXEC_20261201">
+  <meta name="erh-qlda-pwa-version" content="QLDA_PWA_V13_DIRECT_EXEC_20261201">
   <title>ERH – QUẢN LÝ DỰ ÁN</title>
+  <!-- Run before browser paints any loading/splash content. -->
+  <script>
+  (function(){
+    'use strict';
+    var target="https://script.google.com/macros/s/AKfycbyrOEdLZ84ATNnGTiu6XgAJbu1n59Gy7cLZ_byd7_OqTL8OZPrhsKdO-axQ-z03UcJqfA/exec";
+    var expectedOrigin='https://erhkythuatkhoi.github.io';
+    var expectedPath='/erh-access-test/cai-app-qlda/pwa-start.html';
+    if (location.origin!==expectedOrigin || location.pathname!==expectedPath) return;
+    try { window.location.replace(target); }
+    catch(e) { console.error('[QLDA_PWA_V13_LAUNCH]', e); }
+  })();
+  </script>
   <style>
     *{box-sizing:border-box}
-    body{margin:0;min-height:100dvh;padding:20px;display:grid;place-items:center;background:#f4f7fb;color:#173f67;font:15px/1.5 system-ui,"Segoe UI",Arial,sans-serif}
-    main{width:min(100%,480px);text-align:center}
-    a{display:inline-block;background:#086bb0;color:#fff;border-radius:9px;padding:12px 18px;font-weight:700;text-decoration:none}
-    .note{font-size:12px;color:#60788e}
+    html,body{margin:0;min-height:100%;background:#f4f7fb;color:#153b60;font:15px/1.5 system-ui,'Segoe UI',Arial,sans-serif}
+    [hidden]{display:none!important}
+    main{max-width:460px;margin:20vh auto;padding:22px;text-align:center}
+    a{display:inline-block;padding:12px 18px;border-radius:9px;background:#086bb0;color:#fff;font-weight:700;text-decoration:none}
   </style>
 </head>
 <body>
-  <main>
-    <h2>ERH – QUẢN LÝ VẬN HÀNH DỰ ÁN</h2>
-    <p id="status" role="status">Đang mở bản Apps Script /exec đã triển khai…</p>
-    <p><a id="open" href="https://script.google.com/macros/s/AKfycbyrOEdLZ84ATNnGTiu6XgAJbu1n59Gy7cLZ_byd7_OqTL8OZPrhsKdO-axQ-z03UcJqfA/exec">Mở QLDA TEST</a></p>
-    <p class="note">QLDA PWA V11 · LIVE EXEC · 01/12/2026</p>
+  <!-- Only shown if navigation did not start; NEVER a normal waiting screen. -->
+  <main id="launch-fallback" hidden>
+    <p>Không thể tự mở ứng dụng. Chọn nút bên dưới để tiếp tục.</p>
+    <a href="https://script.google.com/macros/s/AKfycbyrOEdLZ84ATNnGTiu6XgAJbu1n59Gy7cLZ_byd7_OqTL8OZPrhsKdO-axQ-z03UcJqfA/exec">Mở QLDA TEST</a>
   </main>
+  <noscript><p><a href="https://script.google.com/macros/s/AKfycbyrOEdLZ84ATNnGTiu6XgAJbu1n59Gy7cLZ_byd7_OqTL8OZPrhsKdO-axQ-z03UcJqfA/exec">Mở QLDA TEST</a></p></noscript>
   <script>
-    (function(){
-      'use strict';
-      const target='https://script.google.com/macros/s/AKfycbyrOEdLZ84ATNnGTiu6XgAJbu1n59Gy7cLZ_byd7_OqTL8OZPrhsKdO-axQ-z03UcJqfA/exec';
-      const status=document.getElementById('status');
-      if(location.origin!=='https://erhkythuatkhoi.github.io'||location.pathname!=='/erh-access-test/cai-app-qlda/pwa-start.html'){
-        status.textContent='Sai địa chỉ bộ khởi động QLDA.';return;
-      }
-      if(navigator.onLine===false){status.textContent='Thiết bị đang ngoại tuyến. Kết nối Internet và chọn Mở QLDA TEST.';return;}
-      // Always open the active deployed Apps Script UI; ignore GitHub V31 snapshot and version.json.
-      location.replace(target);
-    })();
+    window.setTimeout(function(){
+      var el=document.getElementById('launch-fallback');
+      if (el && document.visibilityState!=='hidden') el.hidden=false;
+    }, 5000);
   </script>
 </body>
 </html>
