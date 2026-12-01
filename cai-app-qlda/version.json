@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-73c7c5ff2b164dbf3655ef52",
-  "sourceAppBuild": "KT01_V50_ICON_DRAFT_DELETE_NO_CONFIRM_20261201",
-  "uiSha256": "73c7c5ff2b164dbf3655ef520916724553b6048b0106c9a410bb71f5508bbcd7",
+  "release": "qlda-a41929fa43732a74dc9b4739",
+  "sourceAppBuild": "QLDA_KT01_V51_CHECKLIST_TABS_20261201",
+  "uiSha256": "a41929fa43732a74dc9b47398f9c99d616ee6260c790c3f397f1014ade7ad08b",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "Only removes browser confirm in KT01 draft delete from V49; keeps topic names, plan permissions, V48 signature layout, and server ACL/rev validation. TEST only."
+  "note": "V51 UI-only checklist tabs; preserves KT01 V50 delete draft and V48 print/signatures. Do not modify GS/DB/bridge/PWA."
 }
