@@ -124,7 +124,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b68a9">
 <meta name="erh-ui-version" content="CV19_WORK_MENU_FINAL_20261123">
-<meta name="erh-kt01-build" content="QLDA_GIT_V10_FROM_INDEX_V31_20261130">
+<meta name="erh-kt01-build" content="QLDA_GIT_KT01_V47_SIGNATURE_ONLY_20261201">
 <script src="./ql-da-bridge-v8.js"></script>
 <meta name="erh-kt01-changes" content="V29: dong bo Dai dien BQL tu nguon checklist; luu ma vao KT01 fileIds metadata; giu V28.1">
 <title>ERH-QUẢN LÝ VẬN HÀNH DỰ ÁN</title>
@@ -547,6 +547,17 @@ body.preview-compact #application .stat-card.pj19-stat{min-height:63px;padding:7
  #application .ew-logo .ew-logo-img{width:32px;height:32px;max-height:32px;flex-basis:32px}
  #application .ew-logo .ew-logo-label{font-size:8.4px;line-height:1.04}
 }
+
+/* QLDA Git KT01 V47: table-layout signature, scoped to KT01 report only */
+#page-report #report-root .kt46-signature-wrap{width:100%!important;margin:4mm 0 0!important;break-inside:avoid!important;page-break-inside:avoid!important}
+#page-report #report-root table.kt46-signature-table{display:table!important;table-layout:fixed!important;width:100%!important;border-collapse:collapse!important;border-spacing:0!important;margin:0!important;break-inside:avoid!important;page-break-inside:avoid!important}
+#page-report #report-root .kt46-signature-table tbody{display:table-row-group!important}
+#page-report #report-root .kt46-signature-table tr{display:table-row!important;break-inside:avoid!important;page-break-inside:avoid!important}
+#page-report #report-root .kt46-signature-table td{display:table-cell!important;width:33.333%!important;vertical-align:top!important;text-align:center!important;padding:0 2mm!important;border:0!important;box-sizing:border-box!important;font-size:10px!important;font-weight:700!important;overflow-wrap:break-word!important;break-inside:avoid!important}
+#page-report #report-root .kt46-sign-title{font-weight:700!important;line-height:1.2!important;min-height:0!important;margin:0!important;padding:0!important}
+#page-report #report-root .kt46-sign-help{font-weight:400!important;line-height:1.2!important;margin:2px 0 0!important;padding:0!important}
+#page-report #report-root .kt46-sign-name{display:block!important;margin-top:0!important;padding-top:13mm!important;min-height:18mm!important;font-weight:700!important}
+@media print{#page-report #report-root .kt46-signature-table td{font-size:8pt!important}#page-report #report-root .kt46-sign-name{padding-top:11mm!important;min-height:16mm!important}}
 </style>
 <style id="hs12-hoso-styles">
 #page-hoso{width:100%;min-width:0}
@@ -9964,7 +9975,14 @@ window.__KT01_NATIVE_INIT=function(document,window,google){
     '.report-table tr{break-inside:avoid;page-break-inside:avoid}' +
     '.kt29-signatures{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8mm!important;width:100%!important;min-height:45mm!important;text-align:center!important;break-inside:avoid!important}' +
     '.kt29-signatures>div{display:block!important;min-width:0!important;break-inside:avoid!important}.kt29-sign-name{margin-top:20mm!important;font-weight:700!important}' +
-    'img{max-width:100%;height:auto}';
+    'img{max-width:100%;height:auto}' +
+    '#page-report #report-root .kt46-signature-wrap{break-inside:avoid!important;page-break-inside:avoid!important;margin-top:3mm!important}' +
+    '#page-report #report-root table.kt46-signature-table{display:table!important;width:100%!important;table-layout:fixed!important;border-collapse:collapse!important}' +
+    '#page-report #report-root .kt46-signature-table tr{display:table-row!important;break-inside:avoid!important}' +
+    '#page-report #report-root .kt46-signature-table td{display:table-cell!important;width:33.333%!important;border:0!important;text-align:center!important;vertical-align:top!important;padding:0 2mm!important;font-size:8pt!important}' +
+    '#page-report #report-root .kt46-sign-title{font-weight:700!important;line-height:1.2!important;min-height:0!important;margin:0!important;padding:0!important}' +
+    '#page-report #report-root .kt46-sign-help{font-weight:400!important;line-height:1.2!important;margin:2px 0 0!important;padding:0!important}' +
+    '#page-report #report-root .kt46-sign-name{padding-top:11mm!important;min-height:16mm!important;margin-top:0!important}';
    const frame=document.createElement('iframe');
    frame.setAttribute('title','KT01 – Bản in riêng');
    frame.style.cssText='position:fixed;left:-20000px;top:0;width:840px;height:1188px;border:0;opacity:0;pointer-events:none';
@@ -10284,7 +10302,12 @@ function renderReport(){
    <table class="report-table" id="kt01-report-table"><colgroup>${hasAnyNote?'<col style="width:3.5%"><col style="width:25.5%"><col style="width:8%"><col style="width:9%"><col style="width:16%"><col style="width:18%"><col style="width:9%"><col style="width:11%">':'<col style="width:3.5%"><col style="width:27%"><col style="width:8%"><col style="width:19%"><col style="width:21%"><col style="width:11%"><col style="width:10.5%">'}</colgroup><thead><tr><th>TT</th><th>Hạng mục</th><th>Kết quả</th>${hasAnyNote?'<th>Ghi nhận</th>':''}<th>Tồn tại / Hiện trạng</th><th>Yêu cầu khắc phục</th><th>Rủi ro</th><th>Hạn xử lý</th></tr></thead><tbody>${rows||`<tr><td colspan="${hasAnyNote?8:7}">Chưa có checklist.</td></tr>`}</tbody></table>
    <div class="kt01-report-summary"><b>Tổng:</b> ${list.length} <b>Đạt:</b> ${counts.PASS} <b>Tồn tại:</b> ${counts.FAIL} <b>KAD:</b> ${counts.NA} <b>Chưa kiểm:</b> ${counts.UNSET}</div>
    <div class="kt01-report-notes"><b>Nhận xét / kết luận:</b> ${esc(String(c.notes||'').trim()||'Chưa có nhận xét chung.')}</div>
-   <div class="signatures kt29-signatures" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;min-height:145px;text-align:center"><div>ĐẠI DIỆN BAN QUẢN LÝ<div class="muted">(Ký, ghi rõ họ tên)</div></div><div>ĐẠI DIỆN BQL PHỐI HỢP KIỂM TRA<div class="muted">(Ký, ghi rõ họ tên)</div><div class="kt29-sign-name">${esc(repName==='—'?'':repName.replace(/\s*\([^)]*\)$/,''))}</div></div><div>ĐẠI DIỆN KHỐI KỸ THUẬT<div class="muted">(Ký, ghi rõ họ tên)</div><div class="kt29-sign-name">${esc(actor)}</div></div></div>
+   <!-- KT01 V46: Table layout, always exactly one row with three signature cells. -->
+   <div class="kt46-signature-wrap"><table class="kt46-signature-table" role="presentation"><colgroup><col style="width:33.333%"><col style="width:33.333%"><col style="width:33.334%"></colgroup><tbody><tr>
+     <td><div class="kt46-sign-title">ĐẠI DIỆN BAN QUẢN LÝ</div><div class="kt46-sign-help">(Ký, ghi rõ họ tên)</div><div class="kt46-sign-name"></div></td>
+     <td><div class="kt46-sign-title">ĐẠI DIỆN BQL PHỐI HỢP KIỂM TRA</div><div class="kt46-sign-help">(Ký, ghi rõ họ tên)</div><div class="kt46-sign-name">${esc(repName==='—'?'':repName)}</div></td>
+     <td><div class="kt46-sign-title">ĐẠI DIỆN KHỐI KỸ THUẬT</div><div class="kt46-sign-help">(Ký, ghi rõ họ tên)</div><div class="kt46-sign-name">${esc(actor==='—'?'':actor)}</div></td>
+   </tr></tbody></table></div>
   </article>`;
   // KT01 V26: clone logo BC02 tu anh tinh da duoc HtmlService tai mot lan.
   // Khong chen data URI trong template literal/innerHTML (tranh anh loi tren /dev).

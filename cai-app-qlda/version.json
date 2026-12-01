@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-3c7d78416c65b919fc043ec6",
-  "sourceAppBuild": "QLDA_KT01_V31_RESTORE_PASSED_PRINT_20261130",
-  "uiSha256": "3c7d78416c65b919fc043ec6e04f9506925f0fe284b5d932d7a092c77a73d606",
+  "release": "qlda-19e288aee6858aa47a15a630",
+  "sourceAppBuild": "QLDA_GIT_KT01_V47_SIGNATURE_ONLY_20261201",
+  "uiSha256": "19e288aee6858aa47a15a6304b383822a213496c6ef1e18fac035d05e3d16ce9",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "Git UI rebuilt from V31 full Index. Server Apps Script version NOT verified. Bridge V8 unchanged; test all RPCs before production."
+  "note": "Git UI V31 baseline + targeted KT01 V47 signature three-column table and print CSS only; bridge unchanged. TEST; /exec not modified."
 }
