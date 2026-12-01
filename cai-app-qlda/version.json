@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-01a1311c218f9a1532a8691f",
-  "sourceAppBuild": "KT01_V52_PASS_AUTH_V53_LOGIN_STABLE_20261201",
-  "uiSha256": "01a1311c218f9a1532a8691f7de2cea63b9b9d669967c2b702a951460bbf78a5",
+  "release": "qlda-d4216351627ebbd31ee50c4d",
+  "sourceAppBuild": "QLDA_HS12_V54_MENU_12_CATEGORIES_2_WARNINGS_20261201",
+  "uiSha256": "d4216351627ebbd31ee50c4daa3531bd7ada87a2b72a17343a57376659b20ccc",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "TEST: KT01 V52 preserved. AUTH V53 initial pageshow no longer clears typed password; prevent overlapping login. manifest start_url direct to GitHub UI to bypass launcher navigation."
+  "note": "HS12 navigation-only; V53 auth and V52 KT01 preserved; TEST pending live PASS."
 }
