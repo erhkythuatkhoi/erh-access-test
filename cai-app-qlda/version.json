@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-19e288aee6858aa47a15a630",
-  "sourceAppBuild": "QLDA_GIT_KT01_V47_SIGNATURE_ONLY_20261201",
-  "uiSha256": "19e288aee6858aa47a15a6304b383822a213496c6ef1e18fac035d05e3d16ce9",
+  "release": "qlda-d78a199676b5fd500dc1e3cc",
+  "sourceAppBuild": "QLDA_GIT_KT01_V48_PREVIEW_PRINT_NAME_20261201",
+  "uiSha256": "d78a199676b5fd500dc1e3cc3d73e3fa415d500d8b4b3ca8def69884fc000a29",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "Git UI V31 baseline + targeted KT01 V47 signature three-column table and print CSS only; bridge unchanged. TEST; /exec not modified."
+  "note": "V48 KT01 only: preview signature equals print (three columns); omit employee code from displayed inspector/representative names. No backend data or bridge change. TEST."
 }
