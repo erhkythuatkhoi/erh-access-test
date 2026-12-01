@@ -9681,7 +9681,8 @@ function renderList(){
   const rev=Number(rec?.rev);
   if(!rec||rec.state!=='DRAFT'||!st.canEdit||!actor||(owner&&owner!==actor))return notify('Không có quyền xóa phiếu này.',true);
   if(!Number.isSafeInteger(rev)||rev<1)return notify('Thiếu phiên bản phiếu để xóa an toàn. Vui lòng tải lại.',true);
-  if(!confirm('Xóa phiếu nháp '+id+'?'))return;
+  // KT01 V50: direct draft deletion; no browser confirmation (previously PASS).
+  // Validation above and server-side ACL/revision checks remain mandatory.
   const projectId=st.project;st.busy=true;notify('Đang xóa phiếu nháp...');
   try{
    const result=mustOk(await rpc('KT01_DELETE_DRAFT',st.token,projectId,id,rev,requestId()));

@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-1cb84d8ed80ac2f141188fb5",
-  "sourceAppBuild": "KT01_V49_GOP_3_YEU_CAU_20261201",
-  "uiSha256": "1cb84d8ed80ac2f141188fb56bbc974b32b437bf06424d387922f0ccf67ac2a8",
+  "release": "qlda-73c7c5ff2b164dbf3655ef52",
+  "sourceAppBuild": "KT01_V50_ICON_DRAFT_DELETE_NO_CONFIRM_20261201",
+  "uiSha256": "73c7c5ff2b164dbf3655ef520916724553b6048b0106c9a410bb71f5508bbcd7",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "KT01 V49 UI TEST: list topic names, Khối project actions subject to server ACL, draft delete creator metadata fallback. V48 layout preserved. Does not grant server-side permissions."
+  "note": "Only removes browser confirm in KT01 draft delete from V49; keeps topic names, plan permissions, V48 signature layout, and server ACL/rev validation. TEST only."
 }
