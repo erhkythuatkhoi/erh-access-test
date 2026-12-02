@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-v61-hs12-kd-system-list-20261202",
-  "sourceAppBuild": "QLDA_V61_HS12_CHON_DANH_MUC_HE_THONG_KIEM_DINH_TEST_20261202",
-  "uiSha256": "39fa2066da05980605e4303d2da74dd3d50bc2e653293af8b31f8c24a5155b30",
+  "release": "qlda-v62-kt01-file-picker-isolation-20261202",
+  "sourceAppBuild": "QLDA_V62_KT01_CHON_FILE_KHONG_TRANG_MAN_HINH_TEST_20261202",
+  "uiSha256": "5b183ca17ad6421997d071c6730d32efab0930fc2b4636ab20f5b0412c638486",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "V61: HS12 KD f04 uses same configured systems list as HS12 common system, preserving historical values. No GS or DB changes; TEST."
+  "note": "V62: isolate KT01 checklist document file picker from Shadow DOM and host events; validate file before Save. Keep V61 HS12 and existing GS/API. TEST."
 }

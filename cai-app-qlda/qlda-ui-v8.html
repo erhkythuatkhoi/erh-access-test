@@ -9819,7 +9819,7 @@ window.__KT01_NATIVE_INIT=function(document,window,google){
     const key=row.key,editing=!row.persisted||!!ktDocs.edits[key],model=ktDocs.edits[key]||row;
     const locked=readonly||ktDocs.busy.has(key),fname=model.file?model.file.name:(row.fileName||'');
     const name=editing?`<input type="text" maxlength="150" data-doc-title="${esc(key)}" value="${esc(model.title||'')}" placeholder="Nhập tên tài liệu" ${locked?'disabled':''}>`:`<span class="ktdoc-title">${esc(row.title||'')}</span>`;
-    const file=editing?`<label class="ktdoc-pick">Chọn file<input data-doc-file="${esc(key)}" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.xls,.xlsx" ${locked?'disabled':''}></label><span class="ktdoc-file-name">${esc(fname||'Chưa chọn file')}</span>`:`<span class="ktdoc-file-name">${esc(fname||'')}</span>`;
+    const file=editing?`<button type="button" class="ktdoc-pick" data-doc-action="pick" data-doc-key="${esc(key)}" data-doc-code="${esc(code)}" ${locked?'disabled':''}>Chọn file</button><span class="ktdoc-file-name">${esc(fname||'Chưa chọn file')}</span>`:`<span class="ktdoc-file-name">${esc(fname||'')}</span>`;
     const btn=(action,label,disabled)=>`<button type="button" class="ktdoc-action" data-doc-action="${action}" data-doc-key="${esc(key)}" data-doc-code="${esc(code)}" ${disabled?'disabled':''}>${label}</button>`;
     const cannotSaveNew=!row.persisted&&(!['PASS','FAIL'].includes(st.current.answers[code]?.result)||st.changed.has(code)||!ktDocs.loaded);
     const actions=editing?`${btn('save','Lưu',locked||cannotSaveNew)}${row.persisted?btn('view','Xem',false):''}${row.persisted?btn('cancel','Hủy sửa',locked):''}${btn('delete','Xóa',locked)}`:`${btn('view','Xem',false)}${btn('edit','Sửa',readonly)}${btn('delete','Xóa',readonly)}`;
@@ -9892,10 +9892,45 @@ window.__KT01_NATIVE_INIT=function(document,window,google){
    catch(err){notify('Không xóa được tài liệu: '+errMsg(err),true);}
    finally{ktDocs.busy.delete(key);if(pid===st.project&&id===st.current.id)renderChecks();}
  }
+ // V62: Native picker lives OUTSIDE the KT01 Shadow DOM. No input/change event
+ // from a file element can bubble into the checklist or the host navigation.
+ // Only an explicit Save sends file bytes to the existing authenticated KT01 API.
+ function ktDocPick(key,source){
+   const found=ktDocFind(key);
+   if(!found||!st.canEdit||st.current.state!=='DRAFT'||ktDocs.busy.has(key))return;
+   const model=found.draft?found.row:ktDocs.edits[key];
+   if(!model)return notify('Không thể chọn file. Mở lại dòng tài liệu để thử lại.',true);
+   const pid=st.project,id=st.current.id,code=found.code;
+   const picker=document.createElement('input');
+   picker.type='file';picker.accept='.pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.xls,.xlsx';
+   picker.style.cssText='position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;';
+   const clean=()=>{picker.value='';picker.remove();};
+   picker.addEventListener('input',e=>e.stopImmediatePropagation());
+   picker.addEventListener('change',e=>{
+     e.stopImmediatePropagation();
+     const selected=picker.files&&picker.files[0];
+     if(!selected){clean();return;}
+     if(pid!==st.project||id!==st.current.id||!ktDocFind(key)){clean();return;}
+     const ext=(selected.name.split('.').pop()||'').toLowerCase();
+     if(!['pdf','jpg','jpeg','png','webp','doc','docx','xls','xlsx'].includes(ext)||!selected.size||selected.size>2*1024*1024){
+       clean();notify('Chỉ nhận PDF, ảnh, Word hoặc Excel, tối đa 2 MB/tệp.',true);return;
+     }
+     model.file=selected;
+     const cell=source.isConnected?source.closest('td'):null;
+     const name=cell?.querySelector('.ktdoc-file-name');
+     if(name)name.textContent=selected.name;
+     clean();
+   });
+   picker.addEventListener('cancel',clean,{once:true});
+   picker.addEventListener('click',e=>e.stopImmediatePropagation());
+   document.body.appendChild(picker);
+   try{picker.click();}catch(e){clean();notify('Không mở được hộp chọn file: '+errMsg(e),true);}
+ }
  function ktDocsClick(target){
    const b=target.closest('[data-doc-action]');if(!b)return false;
    const action=b.dataset.docAction,key=b.dataset.docKey,code=b.dataset.docCode;
-   if(action==='add')ktDocAdd(code);
+   if(action==='pick')ktDocPick(key,b);
+   else if(action==='add')ktDocAdd(code);
    else if(action==='save')void ktDocSave(key);
    else if(action==='view')void ktDocView(key);
    else if(action==='delete')void ktDocDelete(key);
@@ -10698,7 +10733,7 @@ function renderReport(){
    }
   });
   $('kt01-report-controls').addEventListener('input',e=>{if(e.target.closest('#report-filter-search'))applyReportFilters()});
-  $('kt01-report-controls').addEventListener('change',e=>{if(e.target.closest('#report-filter-risk,#report-filter-due'))applyReportFilters()});$('f-topic').addEventListener('change',e=>{st.metaDirty=true;topicChanged()});['f-building','f-area','f-location','f-date','f-mode','f-plan','f-minutes','f-notes'].forEach(id=>$(id).addEventListener('change',()=>{st.metaDirty=true;if(id==='f-building')setArea();if(id==='f-area')setLocation();if(id==='f-plan')st.planUserSelected=true;if(id==='f-date')planAutoSelect();}));$('catalog-load').addEventListener('click',catalogLoad);$('catalog-select').addEventListener('change',renderCatalog);$('list-rows').addEventListener('click',e=>{const d=e.target.closest('[data-delete-draft]');if(d){void kt49DeleteDraft(d.dataset.deleteDraft);return;}const p=e.target.closest('[data-list-preview]');if(p){openReportRecord(p.dataset.listPreview);return;}const b=e.target.closest('[data-open]');if(b)openRecord(b.dataset.open)});$('checklist-root').addEventListener('click',e=>{if(ktDocsClick(e.target))return;const em=e.target.closest('[data-emergency]');if(em){emergencySend(em.dataset.emergency);return;}const b=e.target.closest('[data-choice]');if(b)choice(b.dataset.choice,b.dataset.status)});$('checklist-root').addEventListener('input',e=>{if(ktDocsInput(e.target))return;const t=e.target.closest('[data-answer]');if(t&&t.tagName!=='SELECT')updateAnswer(t.dataset.answer,t.dataset.key,t.value)});$('checklist-root').addEventListener('change',e=>{if(ktDocsInput(e.target))return;const t=e.target.closest('[data-answer]');if(t){updateAnswer(t.dataset.answer,t.dataset.key,t.dataset.key==='costRequired'?(t.value===''?undefined:t.value==='true'):t.value)}});$('list-scroll').addEventListener('scroll',e=>{const t=e.target;if(t.scrollTop+t.clientHeight>=t.scrollHeight-160)moreRows()});
+  $('kt01-report-controls').addEventListener('change',e=>{if(e.target.closest('#report-filter-risk,#report-filter-due'))applyReportFilters()});$('f-topic').addEventListener('change',e=>{st.metaDirty=true;topicChanged()});['f-building','f-area','f-location','f-date','f-mode','f-plan','f-minutes','f-notes'].forEach(id=>$(id).addEventListener('change',()=>{st.metaDirty=true;if(id==='f-building')setArea();if(id==='f-area')setLocation();if(id==='f-plan')st.planUserSelected=true;if(id==='f-date')planAutoSelect();}));$('catalog-load').addEventListener('click',catalogLoad);$('catalog-select').addEventListener('change',renderCatalog);$('list-rows').addEventListener('click',e=>{const d=e.target.closest('[data-delete-draft]');if(d){void kt49DeleteDraft(d.dataset.deleteDraft);return;}const p=e.target.closest('[data-list-preview]');if(p){openReportRecord(p.dataset.listPreview);return;}const b=e.target.closest('[data-open]');if(b)openRecord(b.dataset.open)});$('checklist-root').addEventListener('click',e=>{if(ktDocsClick(e.target)){e.stopPropagation();return;}const em=e.target.closest('[data-emergency]');if(em){emergencySend(em.dataset.emergency);return;}const b=e.target.closest('[data-choice]');if(b)choice(b.dataset.choice,b.dataset.status)});$('checklist-root').addEventListener('input',e=>{if(ktDocsInput(e.target)){e.stopPropagation();return;}const t=e.target.closest('[data-answer]');if(t&&t.tagName!=='SELECT')updateAnswer(t.dataset.answer,t.dataset.key,t.value)});$('checklist-root').addEventListener('change',e=>{if(ktDocsInput(e.target)){e.stopPropagation();return;}const t=e.target.closest('[data-answer]');if(t){updateAnswer(t.dataset.answer,t.dataset.key,t.dataset.key==='costRequired'?(t.value===''?undefined:t.value==='true'):t.value)}});$('list-scroll').addEventListener('scroll',e=>{const t=e.target;if(t.scrollTop+t.clientHeight>=t.scrollHeight-160)moreRows()});
    $('report-list-counters').addEventListener('click',e=>{const b=e.target.closest('[data-report-list-status]');if(b){st.reportListStatus=b.dataset.reportListStatus;renderReportList();}});
    $('report-list-search').addEventListener('input',renderReportList);
    $('report-list-topic').addEventListener('change',renderReportList);
