@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-8af770af1d42cf07ed46ac32",
-  "sourceAppBuild": "QLDA_V55_MENU_ACCORDION_OVERVIEW_20261202",
-  "uiSha256": "8af770af1d42cf07ed46ac32bd8ed0405ef4bbd0d6dbd78cc445a23ab088ccca",
+  "release": "qlda-fc1a1e82cec98053e9d01047",
+  "sourceAppBuild": "QLDA_V56_HORIZONTAL_BARS_EXCLUSIVE_MENU_FOOTER_FIX_20261202",
+  "uiSha256": "fc1a1e82cec98053e9d0104799a9ad10ace187de9cd5c690ba3a42235a4c3a1f",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "V55 UI navigation only; no server/data changes. KT01 V52 + AUTH V53 preserved from HS12 V54 base; TEST required."
+  "note": "V56 UI-only: horizontal bar dashboard sourced from validated existing caches; exclusive menu accordion; fixes V55 script leakage into BC02 print markup. Server and permissions unchanged. TEST."
 }
