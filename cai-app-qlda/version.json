@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-d4216351627ebbd31ee50c4d",
-  "sourceAppBuild": "QLDA_HS12_V54_MENU_12_CATEGORIES_2_WARNINGS_20261201",
-  "uiSha256": "d4216351627ebbd31ee50c4daa3531bd7ada87a2b72a17343a57376659b20ccc",
+  "release": "qlda-8af770af1d42cf07ed46ac32",
+  "sourceAppBuild": "QLDA_V55_MENU_ACCORDION_OVERVIEW_20261202",
+  "uiSha256": "8af770af1d42cf07ed46ac32bd8ed0405ef4bbd0d6dbd78cc445a23ab088ccca",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "HS12 navigation-only; V53 auth and V52 KT01 preserved; TEST pending live PASS."
+  "note": "V55 UI navigation only; no server/data changes. KT01 V52 + AUTH V53 preserved from HS12 V54 base; TEST required."
 }

@@ -122,7 +122,7 @@
 -->
 <html lang="vi">
 <head>
-<meta name="erh-hs12-nav-build" content="QLDA_HS12_V54_MENU_12_CATEGORIES_2_WARNINGS_20261201">
+<meta name="erh-hs12-nav-build" content="QLDA_V55_MENU_ACCORDION_OVERVIEW_DASHBOARD_20261202">
 <meta charset="utf-8">
 <meta name="qlvh-master-version" content="MASTER_TEST_20261127_V3_BC02">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -2518,6 +2518,32 @@ body.preview-compact #application .stat-card.pj19-stat{min-height:63px;padding:7
  #page-training .tr-table .tr-desc{font-size:11px;line-height:1.45}
 }
 </style>
+<style id="qlda-v55-dashboard-nav-style">
+/* V55: compact sidebar with exactly one expanded category. Keep touch targets usable. */
+#application .sidebar{overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+#application .sidebar>.nav-link{min-height:33px!important;padding:5px 9px!important;margin:0!important;line-height:1.15!important}
+#application .sidebar .side-section{margin:9px 11px 4px!important;font-size:9px!important;line-height:1.2!important}
+#application .sidebar #cv19-work-sub{margin:0 3px 4px 17px!important;padding:0 0 0 8px!important;gap:0!important}
+#application .sidebar #cv19-work-sub .nav-link{min-height:28px!important;padding:4px 6px!important;margin:0!important;font-size:11.5px!important;line-height:1.2!important}
+#application .sidebar #kt01-qlda-sub{margin:0 3px 4px 17px!important;padding:0 0 0 8px!important;gap:0!important}
+#application .sidebar #kt01-qlda-sub .kt01-qlda-child{min-height:27px!important;padding:4px 6px!important;margin:0!important;font-size:11.5px!important;line-height:1.25!important}
+#application .sidebar #hs12-nav-sub{margin:0 3px 4px 17px!important;padding:0 0 0 8px!important;gap:0!important}
+#application .sidebar #hs12-nav-sub .hs12-nav-child{min-height:0!important;padding:4px 6px!important;margin:0!important;font-size:11.5px!important;line-height:1.23!important}
+#application .sidebar .side-bottom{padding-top:6px!important}
+#application #page-overview .v55-overview-intro{margin-bottom:14px}
+#application #page-overview .v55-overview-note{font-size:12px;color:#687f94;margin:4px 0 0;line-height:1.5}
+#application #page-overview .v55-dashboard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#application #page-overview .v55-dashboard-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #d8e4ef;border-radius:13px;padding:16px;box-shadow:0 3px 15px rgba(19,73,119,.05)}
+#application #page-overview .v55-dashboard-card h2{font-size:16px;line-height:1.35;color:#164568;margin:0 0 6px}
+#application #page-overview .v55-dashboard-card p{font-size:12px;color:#607a91;line-height:1.5;margin:0 0 13px;flex:1}
+#application #page-overview .v55-card-links{display:flex;gap:6px;flex-wrap:wrap}
+#application #page-overview .v55-card-links button{border:1px solid #cae0ef;background:#f0f8ff;color:#125e91;font-weight:700;font-size:11.5px;line-height:1.2;min-height:32px;padding:7px 9px;border-radius:7px;cursor:pointer}
+#application #page-overview .v55-card-links button:hover{background:#e0f1fd}
+#application #page-overview .v55-card-links button:focus-visible{outline:2px solid #168ad0;outline-offset:2px}
+#application #page-overview .v55-dashboard-card .v55-module-tag{font-size:10px;font-weight:850;text-transform:uppercase;letter-spacing:.6px;color:#5486a8;margin-bottom:9px}
+@media(max-width:1150px){#application #page-overview .v55-dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){#application #page-overview .v55-dashboard-grid{grid-template-columns:1fr}#application .sidebar #hs12-nav-sub .hs12-nav-child{min-height:29px!important}}
+</style>
 </head>
 <body class="preview-compact">
 <!-- Icon sprite; no network/CDN dependencies -->
@@ -2929,8 +2955,8 @@ body.preview-compact #application .stat-card.pj19-stat{min-height:63px;padding:7
   <div class="mobile-menu-mask" id="menuMask"></div>
   <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
     <button id="erhMobileMenuClose" class="erh-mobile-menu-close" type="button" aria-label="Đóng menu điều hướng"><svg><use href="#i-close"/></svg><span>Đóng menu</span></button>
-    <button class="nav-link" data-page="overview" type="button"><svg><use href="#i-grid"/></svg><span class="nav-label">Tổng quan</span></button>
-    <button class="nav-link active cv19-work-parent" id="cv19-work-parent" data-page="dashboard" type="button" aria-expanded="true" aria-controls="cv19-work-sub"><svg><use href="#i-list"/></svg><span class="nav-label">QUẢN LÝ CÔNG VIỆC</span><span class="cv19-chevron" aria-hidden="true">⌄</span></button>
+    <button class="nav-link active" data-page="overview" type="button"><svg><use href="#i-grid"/></svg><span class="nav-label">Tổng quan</span></button>
+    <button class="nav-link cv19-work-parent" id="cv19-work-parent" data-page="dashboard" type="button" aria-expanded="true" aria-controls="cv19-work-sub"><svg><use href="#i-list"/></svg><span class="nav-label">QUẢN LÝ CÔNG VIỆC</span><span class="cv19-chevron" aria-hidden="true">⌄</span></button>
     <div class="cv19-work-sub" id="cv19-work-sub" aria-label="Chức năng Quản lý công việc">
       <button class="nav-link" data-page="records" type="button"><svg><use href="#i-list"/></svg><span class="nav-label">Danh sách công việc</span><span id="navRecordCount" class="count" title="Số công việc theo phạm vi được cấp">0</span></button>
       <button class="nav-link" data-page="new" type="button"><svg><use href="#i-plus"/></svg><span class="nav-label">Cập nhật công việc</span></button>
@@ -2977,13 +3003,21 @@ body.preview-compact #application .stat-card.pj19-stat{min-height:63px;padding:7
       </div>
     </header>
     <main class="workspace">
-<section class="page" id="page-overview" aria-label="Tổng quan toàn ứng dụng">
-        <div class="page-intro pj24-heading-only"><h1>Tổng quan</h1></div>
-        <div class="cv19-general-panel"><h2>Tổng quan vận hành toàn ứng dụng</h2><p>Đây là vị trí dành cho thống kê tổng hợp các module: Quản lý công việc, Hồ sơ, Nhân sự, Bảo trì và Báo cáo vận hành. Số liệu tổng hợp liên module sẽ được xây dựng sau; chưa dùng số liệu công việc làm số liệu toàn ứng dụng.</p><button class="btn btn-primary" type="button" data-go="dashboard" style="margin-top:17px">Mở Quản lý công việc</button></div>
-      </section>
+<section class="page active" id="page-overview" aria-label="Tổng quan toàn ứng dụng">
+ <div class="page-intro pj24-heading-only v55-overview-intro"><h1>Tổng quan vận hành dự án</h1></div>
+ <p class="v55-overview-note">Chọn chức năng theo nhóm menu để làm việc. Dữ liệu và thao tác chỉ mở trong phạm vi dự án, vai trò được cấp; không sử dụng thống kê chưa đồng bộ.</p>
+ <div class="v55-dashboard-grid" aria-label="Dashboard theo nhóm chức năng">
+  <article class="v55-dashboard-card"><div class="v55-module-tag">01 / Công việc</div><h2>Quản lý công việc</h2><p>Cập nhật tồn tại, phân công xử lý, theo dõi tiến độ và lập báo cáo công việc.</p><div class="v55-card-links"><button type="button" data-go="dashboard">Tổng quan công việc</button><button type="button" data-go="records">Danh sách</button><button type="button" data-go="new">Cập nhật</button><button type="button" data-go="processwork">Xử lý</button></div></article>
+  <article class="v55-dashboard-card"><div class="v55-module-tag">02 / Kiểm tra</div><h2>Khối kiểm tra</h2><p>Phiếu kiểm tra, checklist chuyên đề, biên bản và kế hoạch kiểm tra theo dự án.</p><div class="v55-card-links"><button type="button" data-go="kt01">Mở Khối kiểm tra</button></div></article>
+  <article class="v55-dashboard-card"><div class="v55-module-tag">03 / Hồ sơ</div><h2>Quản lý hồ sơ kỹ thuật</h2><p>12 danh mục tài liệu, tra cứu hồ sơ và cảnh báo thời hạn theo quyền được cấp.</p><div class="v55-card-links"><button type="button" data-go="hoso">Tổng quan hồ sơ</button></div></article>
+  <article class="v55-dashboard-card"><div class="v55-module-tag">04 / Đào tạo</div><h2>Hướng dẫn – Đào tạo</h2><p>Hướng dẫn sử dụng, quy trình và tình huống đào tạo kỹ thuật.</p><div class="v55-card-links"><button type="button" data-go="training">Xem nội dung</button></div></article>
+  <article class="v55-dashboard-card"><div class="v55-module-tag">05 / Danh mục</div><h2>Danh mục & nhân sự</h2><p>Tra cứu dự án, nhân sự và các quyền truy cập được hệ thống cấp.</p><div class="v55-card-links"><button type="button" data-go="projects">Dự án</button><button type="button" data-go="staff">Nhân sự</button><button type="button" data-go="access">Phân quyền</button></div></article>
+  <article class="v55-dashboard-card"><div class="v55-module-tag">06 / Phát triển sau</div><h2>Vận hành – Bảo trì</h2><p>Ghi chỉ số nước, bảo trì – kiểm tra và báo cáo vận hành đang thuộc nhóm phát triển sau.</p><div class="v55-card-links"><button type="button" data-go="water">Chỉ số nước</button><button type="button" data-go="maintenance">Bảo trì</button><button type="button" data-go="reports">Báo cáo</button></div></article>
+ </div>
+</section>
       <!-- CV19: Keep original PJ26 dashboard inside work module; preserve all 9 status tiles and RPC. -->
       <!-- PJ26 FAST: one small authorized summary request, details loaded on demand. -->
-      <section id="page-dashboard" class="page active">
+      <section id="page-dashboard" class="page">
         <div class="page-intro pj24-heading-only cv19-work-heading"><h1>Tổng quan công việc</h1><p id="dashboardIntro" hidden aria-live="polite"></p><div class="cv19-work-actions"><button class="btn btn-primary" type="button" data-go="new"><svg><use href="#i-plus"/></svg> Cập nhật công việc</button><button class="btn btn-white" type="button" data-go="reportwork"><svg><use href="#i-report"/></svg> Báo cáo công việc</button></div></div>
         <div class="pj19-grid-head"><h2>Hồ sơ theo trạng thái</h2><span class="pj19-note" id="pj25-sync" role="status" aria-live="polite">Đang đồng bộ số liệu…</span></div><div class="stat-grid" id="dashboardStats" aria-label="Bộ lọc trạng thái hồ sơ"></div>
         <div class="cv37-dashboard-scroll" aria-label="Nội dung Tổng quan công việc"><div class="dashboard-grid"><article class="panel"><div class="panel-head"><div><h2>Phân bố hồ sơ tồn đọng</h2><p>Theo trạng thái – dữ liệu QLVH TEST</p></div><button class="link-button" data-go="records">Xem tất cả</button></div><div class="panel-body" id="statusChart"></div></article><article class="panel"><div class="panel-head"><div><h2>Thao tác nhanh</h2><p>Điều hướng các công việc thường dùng</p></div></div><div class="panel-body"><ul class="quick-list"><li><div class="circle-icon"><svg><use href="#i-plus"/></svg></div><div style="flex:1"><strong>Cập nhật công việc</strong><small>Giao diện tạo hồ sơ nháp</small></div><button class="row-action" data-go="new">Mở</button></li><li><div class="circle-icon"><svg><use href="#i-clock"/></svg></div><div style="flex:1"><strong>Hồ sơ chờ duyệt</strong><small>Hiển thị theo vai trò đang xem</small></div><button class="row-action" data-go="pending">Mở</button></li><li><div class="circle-icon"><svg><use href="#i-building"/></svg></div><div style="flex:1"><strong>Dự án được phân quyền</strong><small>Chuyển dự án từ thanh phía trên</small></div><button class="row-action" data-go="projects">Mở</button></li></ul><div class="card-footer-note">Thao tác nghiệp vụ thực tế chỉ được mở sau khi kết nối backend và PASS kiểm thử.</div></div></article></div>
@@ -3367,7 +3401,7 @@ const samples=[
 ];
 const statusMeta={DRAFT:['Nháp','draft'],SUBMITTED:['Đã gửi','submit'],WAITING:['Cần tiếp nhận','submit'],RECEIVED:['Đã tiếp nhận','pending'],ASSIGNED:['Đã phân công','progress'],IN_PROGRESS:['Đang thực hiện','progress'],PENDING_APPROVAL:['Chờ duyệt','pending'],REWORK:['Làm lại','rework'],APPROVED:['Đã duyệt','done'],PENDING_LOCAL_REVIEW:['Chờ BQL duyệt','pending'],PENDING_KHOI_REVIEW:['Chờ Khối duyệt','pending'],REWORK_REQUIRED:['Yêu cầu làm lại','rework'],CLOSED:['Đã đóng','done']};
 const pageNames={kt01:'KHỐI KIỂM TRA',detail:'Chi tiết hồ sơ công việc',overview:'Tổng quan',dashboard:'Tổng quan công việc',processwork:'Xử lý công việc',reportwork:'Báo cáo công việc',records:'Danh sách công việc',new:'Cập nhật công việc',pending:'Chờ phê duyệt',projects:'Danh mục dự án',staff:'Nhân sự',access:'Phân quyền',hoso:'Hồ sơ',training:'Hướng dẫn – Đào tạo',water:'Ghi chỉ số nước',maintenance:'Bảo trì – Kiểm tra',reports:'Báo cáo vận hành'};
-let user=null,activeProject='A',activePage='dashboard',toastTimer=null,pj31DetailReturnPage='records';
+let user=null,activeProject='A',activePage='overview',toastTimer=null,pj31DetailReturnPage='records';
 /* PJ18: active account / project is an immutable cache key; all reads validated on server. */
 let pj18State=null,pj18Pending=null,pj18Seq=0;
 /* PJ26: load a compact 10-column server summary as the Dashboard's FIRST and ONLY RPC.
@@ -3619,7 +3653,7 @@ function initUser(actor){
  const s=$('activeProject');s.replaceChildren();
  if(user.projects.length>1)s.append(new Option(user.actorType==='ADMIN'||user.role==='KHOI_APPROVER'?'Tất cả dự án thuộc phạm vi quản lý':'Tất cả dự án được cấp','ALL'));
  for(const id of user.projects)s.append(new Option((projects[id]||{name:id}).name,id));
- s.value=activeProject;go('dashboard');window.scrollTo(0,0);
+ s.value=activeProject;go('overview');window.scrollTo(0,0);
 }
 function closeMenu(){$('sidebar').classList.remove('open');$('menuMask').classList.remove('show')}
 function go(page){if(!user)return;if(activePage==='reportwork'&&page!=='reportwork'&&window.QLVH_BC02_busy?.()){notice('Đang xử lý báo cáo, vui lòng chờ xác nhận.');return;}if(activePage==='reportwork'&&page!=='reportwork'&&window.QLVH_BC02_dirty?.()&&!window.confirm('Báo cáo có nội dung chưa lưu. Rời trang và bỏ thay đổi?'))return;if(activePage==='hoso'&&page!=='hoso'&&window.QLVH_HS12_dirty?.()){window.QLVH_HS12_confirmLeave?.(pageNames[page]||page).then(function(ok){if(!ok)return;window.QLVH_HS12_discardDraft?.();go(page);});return;}if(tdBusy||ns02aBusy||ns02bBusy||xl01Busy){notice('Đang lưu hồ sơ, vui lòng chờ xác nhận.');return;}
@@ -3628,7 +3662,7 @@ function go(page){if(!user)return;if(activePage==='reportwork'&&page!=='reportwo
   if(cv26Mode==='edit'&&!window.confirm('Hồ sơ đang sửa. Rời trang sẽ bỏ thay đổi chưa lưu. Tiếp tục?'))return;
   TD10_closePreview();
   if(cv26Mode!=='none'){TD13_clearEdit();$('draftDemoForm').reset();TD01_msg('');TD01_controls();}
- } if(activePage==='training'&&page!=='training')window.QLVH_TRAIN_CLOSE?.();if(page==='new'&&activePage!=='new'&&typeof window.QLVH_CV08_resetMode==='function')window.QLVH_CV08_resetMode();if(page==='processwork'&&activePage!=='processwork'&&typeof window.QLVH_XL02_defaultActive==='function')window.QLVH_XL02_defaultActive();if(page==='reportwork'&&activePage!=='reportwork')window.QLVH_BC02_enter?.();activePage=page;closeMenu();for(const el of document.querySelectorAll('.page'))el.classList.toggle('active',el.id==='page-'+page);for(const el of document.querySelectorAll('.nav-link[data-page],.mobile-bottom button[data-go]'))el.classList.toggle('active',(el.dataset.page||el.dataset.go)===(page==='detail'?'records':page));const cv19Work=['dashboard','records','new','processwork','reportwork','pending','detail'].includes(page);const cv19Sub=$('cv19-work-sub'),cv19Parent=$('cv19-work-parent');if(cv19Sub)cv19Sub.hidden=!cv19Work;if(cv19Parent){cv19Parent.classList.toggle('active',cv19Work);cv19Parent.setAttribute('aria-expanded',String(cv19Work));}$('topTitle').textContent=pageNames[page]||page;if(page!=='detail')render();window.scrollTo(0,0);if(typeof window.QLVH_CV08_refresh==='function')window.QLVH_CV08_refresh()}
+ } if(activePage==='training'&&page!=='training')window.QLVH_TRAIN_CLOSE?.();if(page==='new'&&activePage!=='new'&&typeof window.QLVH_CV08_resetMode==='function')window.QLVH_CV08_resetMode();if(page==='processwork'&&activePage!=='processwork'&&typeof window.QLVH_XL02_defaultActive==='function')window.QLVH_XL02_defaultActive();if(page==='reportwork'&&activePage!=='reportwork')window.QLVH_BC02_enter?.();activePage=page;closeMenu();for(const el of document.querySelectorAll('.page'))el.classList.toggle('active',el.id==='page-'+page);for(const el of document.querySelectorAll('.nav-link[data-page],.mobile-bottom button[data-go]'))el.classList.toggle('active',(el.dataset.page||el.dataset.go)===(page==='detail'?'records':page));const cv19Work=['dashboard','records','new','processwork','reportwork','pending','detail'].includes(page);const cv19Sub=$('cv19-work-sub'),cv19Parent=$('cv19-work-parent');if(cv19Sub)cv19Sub.hidden=!cv19Work;if(cv19Parent){cv19Parent.classList.toggle('active',cv19Work);cv19Parent.setAttribute('aria-expanded',String(cv19Work));}$('topTitle').textContent=pageNames[page]||page;if(page!=='detail')render();window.scrollTo(0,0);if(typeof window.QLVH_CV08_refresh==='function')window.QLVH_CV08_refresh();window.QLDA_V55_syncNav?.(page)}
 /* PJ40: UI only, read current selection already authorized by the server. */
 function PJ40_updateProjectHeader_(){
  const el=$('headerSelectedProject');if(!el||!user)return;
@@ -6052,7 +6086,7 @@ function drawHS12Menu(){if(!HS12_NAV_SUB)return;clear(HS12_NAV_SUB);
 }
 function updateHS12Mode(){var child=S.scope!=='all';ROOT.classList.toggle('hs12-child-mode',child);
  var title=ROOT.querySelector('.hs12-top h1');if(title)title.textContent=!child?'Quản lý hồ sơ kỹ thuật':S.scope==='soon'?'HS 30 ngày hết hạn':S.scope==='overdue'?'HS Quá hạn':cat().name;
- drawHS12Menu();if(HS12_NAV_PARENT)HS12_NAV_PARENT.setAttribute('aria-expanded','true');}
+ drawHS12Menu();if(HS12_NAV_PARENT)HS12_NAV_PARENT.setAttribute('aria-expanded',String(ROOT.classList.contains('active')));}
 async function selectHS12(mode,value,label){if(S.saving)return;if(S.formOpen&&S.dirty){var ok=await window.QLVH_HS12_confirmLeave(label);if(!ok)return;window.QLVH_HS12_discardDraft();}
  if(!ROOT.classList.contains('active')&&HS12_NAV_PARENT){HS12_SKIP_PARENT_RESET=true;HS12_NAV_PARENT.click();HS12_SKIP_PARENT_RESET=false;if(!ROOT.classList.contains('active'))return;}
  S.current=null;S.formOpen=false;S.dirty=false;showList();
@@ -6765,7 +6799,31 @@ function bc02OpenPdfPrintWindow(filename){
  try{
   var title=filename; // Chrome Save as PDF uses this popup's title.
   w.document.open();
-  w.document.write('<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title></title></head><body><div id="erh-bc02-pdf-toolbar" role="toolbar"><strong id="erh-bc02-pdf-file"></strong><button type="button" id="erh-bc02-pdf-save">In / Lưu PDF</button><span>Nếu hộp thoại không tự mở, bấm In / Lưu PDF (hoặc Ctrl+P).</span></div><div id="application" class="app-shell"><main class="main"><div class="workspace" id="erh-bc02-pdf-host"></div></main></div></body></html>');
+  w.document.write('<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title></title></head><body><div id="erh-bc02-pdf-toolbar" role="toolbar"><strong id="erh-bc02-pdf-file"></strong><button type="button" id="erh-bc02-pdf-save">In / Lưu PDF</button><span>Nếu hộp thoại không tự mở, bấm In / Lưu PDF (hoặc Ctrl+P).</span></div><div id="application" class="app-shell"><main class="main"><div class="workspace" id="erh-bc02-pdf-host"></div></main></div><script id="qlda-v55-navigation-controller">
+/* V55 UI-only: exclusive sidebar groups. No new APIs or writes. */
+(function(){'use strict';
+ const app=document.getElementById('application');
+ const groups=[
+  {parent:'cv19-work-parent',sub:'cv19-work-sub',pages:['dashboard','records','new','processwork','reportwork','pending','detail']},
+  {parent:'kt01-qlda-parent',sub:'kt01-qlda-sub',pages:['kt01']},
+  {parent:'hs12-nav-parent',sub:'hs12-nav-sub',pages:['hoso']}
+ ];
+ function apply(page){
+  if(!app||app.classList.contains('hidden'))return;
+  for(const g of groups){
+   const p=document.getElementById(g.parent),sub=document.getElementById(g.sub);
+   if(!p||!sub)continue;
+   const open=g.pages.includes(page);
+   sub.hidden=!open;
+   p.setAttribute('aria-expanded',String(open));
+   p.classList.toggle('v55-group-open',open);
+  }
+ }
+ window.QLDA_V55_syncNav=apply;
+ apply('overview');
+})();
+</script>
+</body></html>');
   w.document.close();
   w.document.title=title;
   var clone=root.cloneNode(true),original=root.querySelectorAll('input,textarea,select'),copied=clone.querySelectorAll('input,textarea,select');
