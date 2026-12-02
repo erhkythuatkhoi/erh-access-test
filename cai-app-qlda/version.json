@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-v62-kt01-file-picker-isolation-20261202",
-  "sourceAppBuild": "QLDA_V62_KT01_CHON_FILE_KHONG_TRANG_MAN_HINH_TEST_20261202",
-  "uiSha256": "5b183ca17ad6421997d071c6730d32efab0930fc2b4636ab20f5b0412c638486",
+  "release": "qlda-v63-kt01-attach-before-save-20261202",
+  "sourceAppBuild": "QLDA_V63_KT01_CHON_FILE_TRUOC_KHI_LUU_TEST_20261202",
+  "uiSha256": "63e6f89e4d07ba206b423c15f8b6d8c8187579513ecba7a40260699b867b0083",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "V62: isolate KT01 checklist document file picker from Shadow DOM and host events; validate file before Save. Keep V61 HS12 and existing GS/API. TEST."
+  "note": "V63 TEST: choose KT01 PASS/FAIL evidence files before draft save; document Save first saves the checklist draft then uploads. No GS/API change. Keep V62/V61 protected functionality."
 }
