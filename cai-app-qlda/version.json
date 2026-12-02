@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-kt01-scroll-1981d728578ee5bc",
-  "sourceAppBuild": "QLDA_V57_KT01_ONLY_FORM_SCROLL_20261202",
-  "uiSha256": "1981d728578ee5bc0334a33a0f1afe95985986135e2d508faba01ed76055f734",
+  "release": "qlda-v59-hs12-kd-form-20261202",
+  "sourceAppBuild": "QLDA_V59_HS12_BIEN_BAN_KIEM_DINH_FORM_TEST_20261202",
+  "uiSha256": "2bcf9386666b130246b975bc277b240f8076ab6ac03455c030a45c18a3e59020",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "V57: KT01 active page suppresses outer browser scrollbar, keeps checklist inner scroll; other modules, KT01 data and APIs unchanged. TEST."
+  "note": "V59: KD Biên bản/Kiểm định two-type UX with unchanged HS12 API fields; preserves V58 baseline. TEST."
 }
