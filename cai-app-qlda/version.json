@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-v63-kt01-attach-before-save-20261202",
-  "sourceAppBuild": "QLDA_V63_KT01_CHON_FILE_TRUOC_KHI_LUU_TEST_20261202",
-  "uiSha256": "63e6f89e4d07ba206b423c15f8b6d8c8187579513ecba7a40260699b867b0083",
+  "release": "qlda-v64-hs12-multiline-invalid-input-20261202",
+  "sourceAppBuild": "QLDA_V64_HS12_SUA_INVALID_INPUT_XUONG_DONG_TEST_20261202",
+  "uiSha256": "cdfd5184b61106176511656e7745cf987411be07e196ddd9d1ca032aedffe813",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "V63 TEST: choose KT01 PASS/FAIL evidence files before draft save; document Save first saves the checklist draft then uploads. No GS/API change. Keep V62/V61 protected functionality."
+  "note": "V64 TEST: fix HS12 INVALID_INPUT for multi-line textarea by reversible U+2028 encoding only in payload, render back as newline in edit; ensure requestKey fallback matches server pattern. Preserve V63 KT01 and other PASS; GS/DB unchanged."
 }
