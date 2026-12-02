@@ -6171,7 +6171,27 @@ function drawList(){var rows=filtered(),schema=cat(),head=$('hs12-table-head'),b
  add.title=allProjects?'Chọn một dự án cụ thể để thêm hồ sơ':allowed()?'Thêm hồ sơ mới':'Tài khoản chưa có quyền thêm hồ sơ trong dự án này';}
 function showList(){S.formOpen=false;$('hs12-list-view').hidden=false;$('hs12-form-view').hidden=true;$('hs12-new').hidden=false;}
 function showForm(){S.formOpen=true;$('hs12-list-view').hidden=true;$('hs12-form-view').hidden=false;$('hs12-new').hidden=true;}
-function makeField(f,value){var host=e('div','hs12-field'),label=e('label','',f.label),id='hs12-extra-'+f.key;label.htmlFor=id;host.append(label);var x;if(f.type==='select'){x=e('select');option(x,'','Chọn…');f.options.forEach(function(v){option(x,v);});}else if(f.type==='textarea'){x=e('textarea');x.maxLength=1600;}else{x=e('input');x.type=f.type||'text';if(f.type==='number')x.step='any';x.maxLength=1600;}x.id=id;x.dataset.field=f.key;x.value=value||'';if(S.type==='NL'&&f.label==='Phân loại')x.required=true;x.addEventListener('change',function(){S.dirty=true;if(S.type==='NL'&&f.label==='Phân loại')energyFields();});x.addEventListener('input',function(){S.dirty=true;});host.append(x);return host;}
+function makeField(f,value){var host=e('div','hs12-field'),label=e('label','',f.label),id='hs12-extra-'+f.key;label.htmlFor=id;host.append(label);var x;if(f.type==='select'){x=e('select');option(x,'','Chọn…');f.options.forEach(function(v){option(x,v);});}else if(f.type==='textarea'){x=e('textarea');x.maxLength=1600;}else{x=e('input');x.type=f.type||'text';if(f.type==='number')x.step='any';x.maxLength=1600;}/* V61: KD f04 follows the same existing HS12 system catalog as the common field. */
+if(S.type==='KD'&&f.key==='f04'){
+ var previous=x;
+ x=e('select');option(x,'','Chọn hệ thống / thiết bị');
+ var commonSystem=$('hs12-system');
+ if(commonSystem)Array.from(commonSystem.options).forEach(function(o){if(o.value)option(x,o.value,o.textContent);});
+ var saved=String(value||'').trim();
+ var chosen=saved||(commonSystem?.value||'');
+ if(chosen&&!Array.from(x.options).some(function(o){return o.value===chosen;}))option(x,chosen,chosen+' (dữ liệu đã lưu)');
+ x.value=chosen;
+ x.addEventListener('change',function(){
+  if(!commonSystem)return;
+  if(Array.from(commonSystem.options).some(function(o){return o.value===x.value;})){
+   commonSystem.value=x.value;
+   commonSystem.dispatchEvent(new Event('change',{bubbles:true}));
+  }
+ });
+}
+x.id=id;x.dataset.field=f.key;
+if(!(S.type==='KD'&&f.key==='f04'))x.value=value||'';
+if(S.type==='NL'&&f.label==='Phân loại')x.required=true;x.addEventListener('change',function(){S.dirty=true;if(S.type==='NL'&&f.label==='Phân loại')energyFields();});x.addEventListener('input',function(){S.dirty=true;});host.append(x);return host;}
 function energyFields(){if(S.type!=='NL')return;var k=$('hs12-extra-f02')?.value||'',r=Array.from($('hs12-extra-fields').children);r.forEach(function(x){var key=x.querySelector('[data-field]')?.dataset.field,n=Number(String(key||'').slice(1));if(!n)return;var energy=[8,9,10,12,13,14,15,24],material=[5,6,7,16,17,18,19,20,21,22,23];x.hidden=k==='Năng lượng'?material.indexOf(n)>=0:k==='Vật tư'?energy.indexOf(n)>=0:false;});}
 /* HS12 V59: all KD fields exist in DOM and are collected with original f01..f18 keys. */
 function hs12KDSelected(raw,record){
@@ -6221,6 +6241,18 @@ function drawDynamic(r){var s=cat(),root=$('hs12-extra-fields');clear(root);
    var f02=document.createElement('input');f02.type='hidden';f02.id='hs12-extra-f02';f02.dataset.field='f02';f02.value=raw||(r?'':kind);root.append(f02);
    s.fields.filter(function(f){return !f.hiddenCommon&&f.key!=='f02'&&f.label!=='Hệ thống';}).forEach(function(f){root.append(makeField(f,r?.details?.[f.key]||''));});
    hs12KDLayout(kind);
+   /* Keep the two system controls consistent without changing stored detail keys. */
+   var kdSystem=$('hs12-extra-f04'),commonSystem=$('hs12-system');
+   if(kdSystem&&commonSystem&&!commonSystem.dataset.kdSyncBound){
+     commonSystem.dataset.kdSyncBound='1';
+     commonSystem.addEventListener('change',function(){
+       if(S.type!=='KD'||!S.formOpen)return;
+       var kdSelect=$('hs12-extra-f04');if(!kdSelect)return;
+       var v=commonSystem.value;
+       if(v&&!Array.from(kdSelect.options).some(function(o){return o.value===v;}))option(kdSelect,v,v+' (dữ liệu đã lưu)');
+       kdSelect.value=v;
+     });
+   }
    $('hs12-kd-bienban').disabled=!!r;
    $('hs12-kd-kiemdinh').disabled=!!r;
  }else{

@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-v60-kt01-pass-evidence-20261202",
-  "sourceAppBuild": "QLDA_V60_KT01_DAT_TAI_MINH_CHUNG_TEST_20261202",
-  "uiSha256": "275ec3c5a1155a08ed70f4c2e7b33fe31af9786064745a233ceae9726dccb234",
+  "release": "qlda-v61-hs12-kd-system-list-20261202",
+  "sourceAppBuild": "QLDA_V61_HS12_CHON_DANH_MUC_HE_THONG_KIEM_DINH_TEST_20261202",
+  "uiSha256": "39fa2066da05980605e4303d2da74dd3d50bc2e653293af8b31f8c24a5155b30",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "V60: KT01 PASS and FAIL checklist items support saved evidence via existing KT01_DOCS API; retains V59 HS12 and prior PASS. TEST."
+  "note": "V61: HS12 KD f04 uses same configured systems list as HS12 common system, preserving historical values. No GS or DB changes; TEST."
 }
