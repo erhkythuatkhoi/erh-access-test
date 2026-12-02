@@ -2424,6 +2424,21 @@ body.preview-compact #application .stat-card.pj19-stat{min-height:63px;padding:7
 }
 
 </style>
+<!-- V57: KT01 form-only single outer-scroll lock. Other screens remain unchanged. -->
+<style id="KT01_V57_SINGLE_SCROLL_OUTER">
+@media screen{
+  body:has(#application #page-kt01.active){height:100dvh!important;overflow:hidden!important;}
+  #application:has(#page-kt01.active){height:100dvh!important;min-height:0!important;overflow:hidden!important;}
+  #application:has(#page-kt01.active)>.main{height:100dvh!important;min-height:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;}
+  #application:has(#page-kt01.active)>.main>.topbar{flex:0 0 auto!important;}
+  #application:has(#page-kt01.active)>.main>.workspace{flex:1 1 auto!important;height:auto!important;min-height:0!important;min-width:0!important;width:100%!important;max-width:none!important;margin:0 auto!important;padding:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;}
+  #application #page-kt01.active{flex:1 1 auto!important;height:auto!important;max-height:none!important;min-height:0!important;padding:0!important;overflow:hidden!important;}
+  #application #page-kt01.active #kt01-native-host{height:100%!important;min-height:0!important;max-height:100%!important;overflow:hidden!important;}
+}
+@media print{
+  body:has(#application #page-kt01.active),#application:has(#page-kt01.active),#application:has(#page-kt01.active)>.main,#application:has(#page-kt01.active)>.main>.workspace,#application #page-kt01.active{height:auto!important;max-height:none!important;overflow:visible!important;display:block!important;}
+}
+</style>
 <meta name="kt01-embed-host" content="QLDA_BC02_R15_KT01_V35_NATIVE_V9">
 <style id="KT01_QLDA_CSS_V1">
 #application .kt01-qlda-chevron{margin-left:auto;opacity:.8;font-size:17px;line-height:1;}
@@ -9101,6 +9116,25 @@ h1, h2, h3, h4, h5, h6, p, small, label, span, div, b, strong {
 </div>
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
+<!-- V57: measure embedded KT01 form by its parent host, not entire browser viewport. -->
+<style id="KT01_V57_FORM_HOST_HEIGHT">
+@media screen and (min-width:901px){
+  :host(.kt01-qlda-embedded.kt01-form-scroll),
+  :host(.kt01-qlda-embedded.kt01-form-scroll)>.layout,
+  :host(.kt01-qlda-embedded.kt01-form-scroll) .layout>.main{
+    height:100%!important;min-height:0!important;max-height:100%!important;overflow:hidden!important;
+  }
+  :host(.kt01-qlda-embedded.kt01-form-scroll) .content{
+    display:flex!important;flex-direction:column!important;flex:1 1 auto!important;
+    height:100%!important;max-height:100%!important;min-height:0!important;overflow:hidden!important;
+  }
+  :host(.kt01-qlda-embedded.kt01-form-scroll) #workspace{display:flex!important;flex-direction:column!important;flex:1 1 auto!important;min-height:0!important;overflow:hidden!important;}
+  :host(.kt01-qlda-embedded.kt01-form-scroll) #page-form{display:block!important;flex:1 1 auto!important;min-height:0!important;overflow:hidden!important;}
+  :host(.kt01-qlda-embedded.kt01-form-scroll) #page-form>.split{height:100%!important;min-height:0!important;overflow:hidden!important;}
+  :host(.kt01-qlda-embedded.kt01-form-scroll) #page-form>.split>div:first-child{min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;}
+  :host(.kt01-qlda-embedded.kt01-form-scroll) #page-form>.split>aside.summary{max-height:100%!important;min-height:0!important;overflow-y:auto!important;}
+}
+</style>
 </template>
 <script id="KT01_NATIVE_MODULE_V13_FAST_SHELL_JS">
 window.__KT01_NATIVE_INIT=function(document,window,google){
