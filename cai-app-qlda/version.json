@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-v64-hs12-multiline-invalid-input-20261202",
-  "sourceAppBuild": "QLDA_V64_HS12_SUA_INVALID_INPUT_XUONG_DONG_TEST_20261202",
-  "uiSha256": "cdfd5184b61106176511656e7745cf987411be07e196ddd9d1ca032aedffe813",
+  "release": "qlda-v69-hs12-kd-list-file-preview-20261202",
+  "sourceAppBuild": "QLDA_V69_HS12_COT_TAI_LIEU_XEM_TRUC_TIEP_TEST_20261202",
+  "uiSha256": "b37c1c19e59d3c134312a71235599ad354a27286aa1263d0ae0673612c0bb2ac",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "V64 TEST: fix HS12 INVALID_INPUT for multi-line textarea by reversible U+2028 encoding only in payload, render back as newline in edit; ensure requestKey fallback matches server pattern. Preserve V63 KT01 and other PASS; GS/DB unchanged."
+  "note": "V69 KD list: Hệ thống/Thiết bị replaced with Tài liệu, lazy metadata loading, existing in-app file preview. No GS changes."
 }
