@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-v72-kt01-header-manager-name-20261203",
-  "sourceAppBuild": "QLDA_V72_KT01_HEADER_DAI_DIEN_BQL_TEST_20261203",
-  "uiSha256": "7ab427757b0e94f2e3939af7a372daf003fd17117b8ed43d60063b1b7eab69a0",
+  "release": "qlda-v73-kt01-v72-tb01-sync-20261203",
+  "sourceAppBuild": "QLDA_V73_KT01_V72_TB01_V2_SYNC_TEST_20261203",
+  "uiSha256": "c1457e06aa10f5019497575ca0b79e7fd279bbbb834f3c2982fcc0d849a4f74d",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "V72: show Dai dien Ban quan ly in row 3 left of KT01 report header using V71 stored managerName; BQL coordinator row 3 middle; no GS/schema/other modules changed."
+  "note": "V73: canonical latest supplied Index with V72 report header, full KT01/HS12/overview; preserve TB01 V2 byte-for-byte; Git adds existing v8 bridge only. TEST; no deployment verified."
 }
