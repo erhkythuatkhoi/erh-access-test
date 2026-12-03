@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-v71-kt01-bql-manager-20261203",
-  "sourceAppBuild": "QLDA_V71_KT01_DAI_DIEN_BAN_QUAN_LY_TEST_20261203",
-  "uiSha256": "391cf3887669e7253b90e437122dbde87c9c1e6e6db3761b35fbd28b3f3dbe7f",
+  "release": "qlda-v72-kt01-header-manager-name-20261203",
+  "sourceAppBuild": "QLDA_V72_KT01_HEADER_DAI_DIEN_BQL_TEST_20261203",
+  "uiSha256": "7ab427757b0e94f2e3939af7a372daf003fd17117b8ed43d60063b1b7eab69a0",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "KT01 only: second BQL signer selectable per authorized project; saved within existing fileIds tagged envelope; no GS/schema changes."
+  "note": "V72: show Dai dien Ban quan ly in row 3 left of KT01 report header using V71 stored managerName; BQL coordinator row 3 middle; no GS/schema/other modules changed."
 }
