@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-v73-kt01-v72-tb01-sync-20261203",
-  "sourceAppBuild": "QLDA_V73_KT01_V72_TB01_V2_SYNC_TEST_20261203",
-  "uiSha256": "c1457e06aa10f5019497575ca0b79e7fd279bbbb834f3c2982fcc0d849a4f74d",
+  "release": "qlda-v74-hs12-file-actions-20261204",
+  "sourceAppBuild": "QLDA_V74_HS12_TAI_XEM_XOA_TU_NGUON_V73_20261204",
+  "uiSha256": "1df31f8fd0a9b0c3fbe36ab2fda491283d93816bc0fc12dcd177c5bf1ddc313c",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "V73: canonical latest supplied Index with V72 report header, full KT01/HS12/overview; preserve TB01 V2 byte-for-byte; Git adds existing v8 bridge only. TEST; no deployment verified."
+  "note": "Based strictly on user supplied V73 HTML files. HS12 only: visible document list, View, Download, Edit, Delete (existing FILE_CANCEL), error/loading feedback; no GS, KT01, TB01 or schema changes."
 }
