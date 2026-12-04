@@ -3334,13 +3334,6 @@ body.preview-compact #application .stat-card.pj19-stat{min-height:63px;padding:7
     <div class="bc02-confirm-actions"><button type="button" id="bc02-notice-ok" class="btn btn-primary">Đã hiểu</button></div>
   </dialog>
 
-  <dialog id="hs12-preview" aria-labelledby="hs12-preview-title">
-    <div class="hs12-preview-layout">
-      <div class="hs12-preview-head" id="hs12-preview-title">Xem tài liệu</div>
-      <div class="hs12-preview-body" id="hs12-preview-body"></div>
-      <div class="hs12-preview-foot"><button type="button" id="hs12-preview-download" class="hs12-btn hs12-btn-primary">Tải</button><button type="button" id="hs12-preview-close" class="hs12-btn">Đóng</button></div>
-    </div>
-  </dialog>
 </section>
       <section id="page-pending" class="page"><div class="page-intro"><div><div class="eyebrow">MODULE QUẢN LÝ CÔNG VIỆC</div><h1>Hồ sơ chờ phê duyệt</h1><p id="pendingIntro">Danh sách hồ sơ đã gửi theo quyền dự án đang chọn.</p></div></div><div class="panel list-panel"><div id="pendingContent"></div></div></section>
       <section id="page-projects" class="page"><div class="page-intro pj24-heading-only"><h1>Danh mục dự án</h1></div><div class="placeholder-grid" id="projectsGrid"></div><div class="test-note" style="margin-top:16px"><svg><use href="#i-shield"/></svg><span>Danh sách dự án và quyền xem do máy chủ kiểm tra trong môi trường QLVH TEST. Hệ thống TD2 độc lập chưa tích hợp.</span></div></section>
@@ -3384,6 +3377,14 @@ body.preview-compact #application .stat-card.pj19-stat{min-height:63px;padding:7
       <div id="hs12-confirm-error" class="hs12-confirm-error" role="alert" hidden></div>
     </div>
     <div class="hs12-confirm-actions"><button id="hs12-confirm-cancel" type="button" class="hs12-btn">Hủy</button><button id="hs12-confirm-save" type="button" class="hs12-btn hs12-btn-primary">Lưu hồ sơ</button></div>
+  </dialog>
+
+  <dialog id="hs12-preview" aria-labelledby="hs12-preview-title">
+    <div class="hs12-preview-layout">
+      <div class="hs12-preview-head" id="hs12-preview-title">Xem tài liệu</div>
+      <div class="hs12-preview-body" id="hs12-preview-body"></div>
+      <div class="hs12-preview-foot"><button type="button" id="hs12-preview-download" class="hs12-btn hs12-btn-primary">Tải</button><button type="button" id="hs12-preview-close" class="hs12-btn">Đóng</button></div>
+    </div>
   </dialog>
 </section>
 <section id="page-training" class="page" aria-label="Hướng dẫn và đào tạo">

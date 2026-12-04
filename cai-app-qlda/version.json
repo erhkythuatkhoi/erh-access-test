@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-v75-hs12-mobile-summary-categories-20261204",
-  "sourceAppBuild": "QLDA_V75_HS12_MOBILE_THONG_KE_DANH_MUC_20261204",
-  "uiSha256": "d54b53e603458e5502acac123c864992db5b1181dbd960bdf64a77fd8b275c57",
+  "release": "qlda-v77-hs12-init-preview-dialog-scope-20261204",
+  "sourceAppBuild": "QLDA_V77_HS12_FIX_KHOI_TAO_CHUYEN_PREVIEW_20261204",
+  "uiSha256": "0298a8ad6c456f0935459bed76acb4c79d5797b8e0b38b30f7f7df9c7b820136",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "V75 mobile only: restore visible HS12 category/statistic rail in child-mode, horizontal swipe and independent list scroll; built strictly from user-supplied V73 -> V74 package; no API/GS/other-module changes."
+  "note": "V77 minimal runtime fix: existing HS12 preview dialog was incorrectly placed inside BC02 DOM, preventing HS12 initialization at preview-close.addEventListener; move unchanged HS12 dialog into HS12 page; no API/data/GS/permissions/KT01/TB01 changes. TEST."
 }
