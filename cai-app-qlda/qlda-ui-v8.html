@@ -573,6 +573,10 @@ body.preview-compact #application .stat-card.pj19-stat{min-height:63px;padding:7
 #page-hoso .hs12-kd-details{grid-column:1/-1}
 #page-hoso .hs12-kd-primary .hs12-wide{grid-column:1/-1}
 @media(max-width:700px){#page-hoso .hs12-formgrid,#page-hoso .hs12-kd-primary{grid-template-columns:minmax(0,1fr)}#page-hoso .hs12-formgrid .hs12-wide{grid-column:auto}}
+
+/* V74 HS12: visual hierarchy of existing document rows only. */
+#page-hoso .hs12-files-heading{font-size:12px;font-weight:750;color:#254d6a;padding:10px 0 5px}
+#page-hoso .hs12-fileitem .hs12-btn{white-space:nowrap}
 </style>
 
 <style id="hs12-v54-nav-style">
@@ -6376,6 +6380,7 @@ async function loadStaff(){var x=sc();if(!x.token||x.project==='ALL')return;var 
 async function openForm(id){if(!live())return;var record=null;
  if(id){record=S.records.find(function(x){return x.id===id;});if(!record)return;S.type=record.type;}
  if(!id&&(sc().project==='ALL'||!allowed())){msg('Chọn một dự án cụ thể, có quyền cập nhật trước khi thêm hồ sơ.',true);return;}
+ S.fileListEpoch=(S.fileListEpoch||0)+1;S.fileListLoading=false;S.fileListError='';
  S.current=record;S.policy={restricted:!!record?.restricted,hasExpiry:!!record?.hasExpiry};S.requestKey=record?'':(window.crypto?.randomUUID?.()||(Date.now().toString(16).padStart(12,'0')+Math.random().toString(16).slice(2).padEnd(20,'0')).slice(0,36));S.editable=allowed()&&(!record||((record.canEdit!==false)&&sc().project===record.project));S.dirty=false;drawCategories();drawCommonOptions();setCommon(record);
  /* A pre-existing record can use a system absent from today's catalog. */
  if(record?.system){var commonSys=$('hs12-system');if(!Array.from(commonSys.options).some(function(o){return o.value===record.system;}))option(commonSys,record.system,record.system+' (dữ liệu đã lưu)');commonSys.value=record.system;}
@@ -6428,11 +6433,77 @@ async function refresh(force){if(!live())return;var x=sc(),key=x.token+'|'+x.pro
   HS12_SYSTEM_CACHE[x.token+'|'+x.project]={names:r.systems.filter(function(v){return typeof v==='string'&&!!v.trim();})};
   if(S.formOpen)HS12_applySystems(HS12_SYSTEM_CACHE[x.token+'|'+x.project].names,x.token+'|'+x.project);
  }S.canWrite=r.canWrite||[];S.lastFetch=Date.now();updateHS12Mode();drawCategories();drawFilters();drawList();msg('Đã tải '+r.total+' hồ sơ theo phạm vi dự án được cấp'+(r.truncated?' (danh sách chỉ hiển thị 800 hồ sơ)':'')+'.');}finally{S.loading=false;}}
-async function loadFiles(){if(!S.current||!live())return;var x=sc(),r=await rpc2('QLVH_HS12_FILE_LIST',[x.token,S.current.project||x.project,S.current.id],45000);S.fileRows=r?.ok?r.files||[]:[];HS12_V69_docCache.delete((S.current.project||x.project)+'|'+S.current.id);drawFiles();}
-function drawFiles(){var host=$('hs12-file-list');clear(host);$('hs12-file-upload').disabled=!S.current||!S.editable;S.fileRows.forEach(function(f){var line=e('div','hs12-fileitem'),n=e('span','',f.name+' · '+Math.ceil(f.size/1024)+' KB');line.append(n);function btn(title,action){var b=e('button','hs12-btn',title);b.type='button';b.onclick=action;line.append(b);}
- btn('Xem tài liệu',function(){getFile(f);});if(S.editable)btn('Sửa',async function(){var next=prompt('Tên tài liệu mới (để trống sẽ giữ tên nếu thay file):',f.name);if(next===null)return;var picked=$('hs12-file-picker').files[0],x=sc();var r;if(picked){var payload=await filePayload(picked,next||f.name);r=await rpc2('QLVH_HS12_FILE_UPLOAD',[x.token,x.project,S.current.id,payload,f.key],90000);}else r=await rpc2('QLVH_HS12_FILE_RENAME',[x.token,x.project,S.current.id,f.key,next||f.name]);if(!r?.ok)return msg('Không sửa được tài liệu: '+(r?.code||''),true);$('hs12-file-picker').value='';await loadFiles();msg('Đã sửa tài liệu.');});if(S.editable)btn('Hủy',async function(){if(!confirm('Hủy tài liệu '+f.name+'?'))return;var x=sc(),r=await rpc2('QLVH_HS12_FILE_CANCEL',[x.token,S.current.project||x.project,S.current.id,f.key]);if(!r?.ok)return msg('Không hủy được: '+(r?.code||''),true);await loadFiles();msg('Đã hủy tài liệu.');});host.append(line);});}
+/* V74: HS12 document listing and actions, using existing server API and permissions. */
+async function loadFiles(){
+ if(!S.current||!live())return;
+ var current=S.current,x=sc(),project=current.project||x.project,id=current.id,token=x.token;
+ var epoch=(S.fileListEpoch||0)+1;S.fileListEpoch=epoch;
+ S.fileListLoading=true;S.fileListError='';drawFiles();
+ try{
+  var r=await rpc2('QLVH_HS12_FILE_LIST',[token,project,id],45000);
+  if(S.fileListEpoch!==epoch||!S.current||S.current.id!==id||sc().token!==token||!live())return;
+  if(!r?.ok||!Array.isArray(r.files)){
+   S.fileListError=r?.code||'DATA_UNAVAILABLE';S.fileRows=[];
+   msg('Không tải được danh sách tài liệu: '+S.fileListError,true);
+  }else{
+   S.fileRows=r.files;HS12_V69_docCache.delete(project+'|'+id);
+  }
+ }catch(err){
+  if(S.fileListEpoch===epoch&&S.current&&S.current.id===id){
+   S.fileRows=[];S.fileListError=String(err?.message||'DATA_UNAVAILABLE');
+   msg('Không tải được danh sách tài liệu: '+S.fileListError,true);
+  }
+ }finally{
+  if(S.fileListEpoch===epoch){S.fileListLoading=false;drawFiles();}
+ }
+}
+function drawFiles(){
+ var host=$('hs12-file-list');clear(host);
+ $('hs12-file-upload').disabled=!S.current||!S.editable||!!S.uploading;
+ var rows=Array.isArray(S.fileRows)?S.fileRows:[];
+ var label=e('div','hs12-files-heading','Tài liệu đã lưu ('+rows.length+')');host.append(label);
+ if(S.fileListLoading){host.append(e('p','hs12-muted','Đang tải danh sách tài liệu…'));return;}
+ if(S.fileListError){
+  host.append(e('p','hs12-muted','Không tải được danh sách ('+S.fileListError+'). Vui lòng mở lại hồ sơ.'));
+  return;
+ }
+ if(!rows.length){host.append(e('p','hs12-muted',S.current?'Chưa có tài liệu đính kèm.':'Lưu hồ sơ trước khi tải tài liệu.'));return;}
+ rows.forEach(function(f){
+  var line=e('div','hs12-fileitem'),n=e('span','',String(f.name||f.originalName||'Tài liệu')+' · '+Math.ceil(Number(f.size||0)/1024)+' KB');
+  line.append(n);
+  function btn(title,action){var b=e('button','hs12-btn',title);b.type='button';b.onclick=action;line.append(b);return b;}
+  btn('Xem',function(){getFile(f);});
+  btn('Tải',function(){getFile(f,null,true);});
+  if(S.editable){
+   btn('Sửa',async function(){
+    var next=prompt('Tên tài liệu mới (để trống sẽ giữ tên nếu thay file):',f.name);if(next===null)return;
+    var picked=$('hs12-file-picker').files[0],x=sc(),r;
+    try{
+     if(picked){var payload=await filePayload(picked,next||f.name);r=await rpc2('QLVH_HS12_FILE_UPLOAD',[x.token,S.current.project||x.project,S.current.id,payload,f.key],90000);}
+     else r=await rpc2('QLVH_HS12_FILE_RENAME',[x.token,S.current.project||x.project,S.current.id,f.key,next||f.name]);
+     if(!r?.ok)return msg('Không sửa được tài liệu: '+(r?.code||'DATA_UNAVAILABLE'),true);
+     $('hs12-file-picker').value='';await loadFiles();msg('Đã sửa tài liệu.');
+    }catch(err){msg('Không sửa được tài liệu: '+(err?.message||'DATA_UNAVAILABLE'),true);}
+   });
+   btn('Xóa',async function(){
+    if(!confirm('Xóa tài liệu “'+String(f.name||'Tài liệu')+'” khỏi hồ sơ?'))return;
+    var x=sc(),record=S.current;
+    if(!record||!S.editable)return;
+    var controls=line.querySelectorAll('button');controls.forEach(function(b){b.disabled=true;});
+    try{
+     /* Existing backend uses FILE_CANCEL as logical removal, not file destruction. */
+     var r=await rpc2('QLVH_HS12_FILE_CANCEL',[x.token,record.project||x.project,record.id,f.key],45000);
+     if(!r?.ok){msg('Không xóa được tài liệu: '+(r?.code||'DATA_UNAVAILABLE'),true);return;}
+     await loadFiles();msg('Đã xóa tài liệu khỏi danh sách hồ sơ.');
+    }catch(err){msg('Không xóa được tài liệu: '+(err?.message||'DATA_UNAVAILABLE'),true);}
+    finally{controls.forEach(function(b){b.disabled=false;});}
+   });
+  }
+  host.append(line);
+ });
+}
 async function filePayload(file,label){if(!file||!file.size||file.size>2097152)throw Error('FILE_LIMIT');var mime=file.type||({'jpg':'image/jpeg','jpeg':'image/jpeg','png':'image/png','pdf':'application/pdf','webp':'image/webp','docx':'application/vnd.openxmlformats-officedocument.wordprocessingml.document','xlsx':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}[file.name.split('.').pop().toLowerCase()]);if(!mime)throw Error('FILE_INVALID');var bytes=new Uint8Array(await file.arrayBuffer()),block=0x6000,binary='';for(var i=0;i<bytes.length;i+=block)binary+=String.fromCharCode.apply(null,bytes.slice(i,i+block));return {name:label||file.name,originalName:file.name,mime:mime,b64:btoa(binary)};}
-async function uploadFile(){if(!S.current)return msg('Lưu hồ sơ trước khi tải file.',true);var file=$('hs12-file-picker').files[0],name=$('hs12-file-name').value.trim();if(!file||!name)return msg('Nhập tên tài liệu và chọn file.',true);$('hs12-file-upload').disabled=true;try{var payload=await filePayload(file,name),x=sc(),r=await rpc2('QLVH_HS12_FILE_UPLOAD',[x.token,x.project,S.current.id,payload,''],90000);if(!r?.ok)return msg('Tải file thất bại: '+(r?.code||''),true);$('hs12-file-name').value='';$('hs12-file-picker').value='';await loadFiles();msg('Đã tải tài liệu lên Drive TEST.');}catch(err){msg('Không tải được file: '+(err?.message||'FILE_INVALID'),true);}finally{$('hs12-file-upload').disabled=false;}}
+async function uploadFile(){if(!S.current)return msg('Lưu hồ sơ trước khi tải file.',true);var file=$('hs12-file-picker').files[0],name=$('hs12-file-name').value.trim();if(!file||!name)return msg('Nhập tên tài liệu và chọn file.',true);S.uploading=true;$('hs12-file-upload').disabled=true;try{var payload=await filePayload(file,name),x=sc(),r=await rpc2('QLVH_HS12_FILE_UPLOAD',[x.token,x.project,S.current.id,payload,''],90000);if(!r?.ok)return msg('Tải file thất bại: '+(r?.code||''),true);$('hs12-file-name').value='';$('hs12-file-picker').value='';await loadFiles();msg('Đã tải tài liệu lên Drive TEST.');}catch(err){msg('Không tải được file: '+(err?.message||'FILE_INVALID'),true);}finally{S.uploading=false;$('hs12-file-upload').disabled=!S.current||!S.editable;}}
 /* V66: Open verified HS12 file in an in-app document viewer; download only on request. */
 var hs12PreviewUrl=null,hs12PreviewName='',hs12PreviewBusy=false;
 function hs12PreviewClose(){var dialog=$('hs12-preview'),body=$('hs12-preview-body');
@@ -6447,7 +6518,7 @@ $('hs12-preview-download').addEventListener('click',function(){
  if(!hs12PreviewUrl)return;
  var a=document.createElement('a');a.href=hs12PreviewUrl;a.download=hs12PreviewName||'tai-lieu';a.style.display='none';document.body.append(a);a.click();a.remove();
 });
-async function getFile(f,listRecord){
+async function getFile(f,listRecord,downloadDirect){
  var documentRecord=listRecord||S.current;
  if(hs12PreviewBusy||!documentRecord||!live())return;
  hs12PreviewBusy=true;
@@ -6460,10 +6531,16 @@ async function getFile(f,listRecord){
   var bin=atob(r.b64||''),arr=new Uint8Array(bin.length);
   for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
   if(!arr.length){msg('Tài liệu không có dữ liệu.',true);return;}
-  hs12PreviewClose();
   var name=String(r.name||f.name||'Tài liệu'),mime=String(r.mime||'application/octet-stream').toLowerCase();
   /* Only allow active preview for PDFs and raster images. Never embed Office files as HTML. */
   var safeMime=/^image\/(jpeg|png|webp)$/.test(mime)?mime:(mime==='application/pdf'?'application/pdf':'application/octet-stream');
+  if(downloadDirect){
+   var directUrl=URL.createObjectURL(new Blob([arr],{type:safeMime}));
+   var link=document.createElement('a');link.href=directUrl;link.download=name;link.style.display='none';document.body.append(link);link.click();link.remove();
+   setTimeout(function(){URL.revokeObjectURL(directUrl);},30000);
+   msg('Đã yêu cầu tải tài liệu: '+name);return;
+  }
+  hs12PreviewClose();
   hs12PreviewUrl=URL.createObjectURL(new Blob([arr],{type:safeMime}));hs12PreviewName=name;
   $('hs12-preview-title').textContent='Xem tài liệu – '+name;
   var body=$('hs12-preview-body');body.replaceChildren();
