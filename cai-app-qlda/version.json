@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-v74-hs12-file-actions-20261204",
-  "sourceAppBuild": "QLDA_V74_HS12_TAI_XEM_XOA_TU_NGUON_V73_20261204",
-  "uiSha256": "1df31f8fd0a9b0c3fbe36ab2fda491283d93816bc0fc12dcd177c5bf1ddc313c",
+  "release": "qlda-v75-hs12-mobile-summary-categories-20261204",
+  "sourceAppBuild": "QLDA_V75_HS12_MOBILE_THONG_KE_DANH_MUC_20261204",
+  "uiSha256": "d54b53e603458e5502acac123c864992db5b1181dbd960bdf64a77fd8b275c57",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "Based strictly on user supplied V73 HTML files. HS12 only: visible document list, View, Download, Edit, Delete (existing FILE_CANCEL), error/loading feedback; no GS, KT01, TB01 or schema changes."
+  "note": "V75 mobile only: restore visible HS12 category/statistic rail in child-mode, horizontal swipe and independent list scroll; built strictly from user-supplied V73 -> V74 package; no API/GS/other-module changes."
 }
