@@ -1,3 +1,4 @@
+<!-- HS12 V79 2026-12-04: display saved KD f07 inspection agency; highlight missing; require input on save. Based on user-supplied V78. -->
 <!-- QLDA V71 KT01: Them Dai dien Ban quan ly; metadata fileIds, Xem/In 3 chu ky; TEST 2026-12-03. -->
 <!-- KT01 V52 TEST 2026-12-01: PASS shows input for measurement; FAIL shows existing finding + docs; removes V51 tab buttons; no GS/schema change. -->
 <!-- KT01 V51 TEST 2026-12-01: Tabs Ket qua kiem tra / Ton tai; attachments inside Ton tai. No persistence/schema/permission changes. -->
@@ -577,6 +578,9 @@ body.preview-compact #application .stat-card.pj19-stat{min-height:63px;padding:7
 /* V74 HS12: visual hierarchy of existing document rows only. */
 #page-hoso .hs12-files-heading{font-size:12px;font-weight:750;color:#254d6a;padding:10px 0 5px}
 #page-hoso .hs12-fileitem .hs12-btn{white-space:nowrap}
+
+/* HS12 V79: missing data must not be mistaken for an empty rendered column. */
+#page-hoso .hs12-v79-unit-missing{color:#986c19;font-size:12px;font-style:italic}
 </style>
 
 <style id="hs12-v54-nav-style">
@@ -6186,7 +6190,9 @@ function drawFilters(){var area=$('hs12-filters');clear(area);var type=cat();fun
  addFilter('Tình trạng','hs12-filter-status',['Nháp','Còn hiệu lực','Sắp hết hạn','Hết hạn','Đã thay thế']);
  if(S.scope)return;
  type.filters.forEach(function(label,i){var field=type.fields.find(function(z){return z.label===label;});if(!field)return;var values=[...new Set(S.records.filter(function(r){return r.type===type.code;}).map(function(r){return hs12DetailValue(r,field);}).filter(Boolean))].sort(function(a,b){return String(a).localeCompare(String(b),'vi');});if(values.length<2&&field.options.length)values=field.options;addFilter(label,'hs12-filter-'+i,values.slice(0,120));});}
-function hs12DetailValue(r,f){return f.label==='Hệ thống'?((r.details||{})[f.key]||r.system||''):((r.details||{})[f.key]||'');}
+/* V79: The inspection agency is the stored KD f07 value; never invent an agency. */
+function HS12_V79_unitName(record){return String(record?.details?.f07||'').trim();}
+function hs12DetailValue(r,f){return f.label==='Hệ thống'?((r.details||{})[f.key]||r.system||''):(r.type==='KD'&&f.key==='f07'?HS12_V79_unitName(r):((r.details||{})[f.key]||''));}
 function filtered(){var q=($('hs12-query')?.value||'').toLocaleLowerCase('vi'),status=$('hs12-filter-status')?.value||'',type=cat(),warning=S.scope==='soon'||S.scope==='overdue',all=S.scope==='all';var result=S.records.filter(function(r){if(warning?r.expiryState!==S.scope:!all&&r.type!==type.code)return false;if(status&&r.status!==status)return false;if(q&&!([r.code,r.title,r.assetId,r.system,r.owner,r.project,...Object.values(r.details||{})].join(' ').toLocaleLowerCase('vi').includes(q)))return false;if(warning||all)return true;return type.filters.every(function(label,i){var val=$('hs12-filter-'+i)?.value||'',f=type.fields.find(function(x){return x.label===label;});return !val||!f||String(hs12DetailValue(r,f))===val;});});if(warning)result.sort(function(a,b){return String(a.expiryDate||'').localeCompare(String(b.expiryDate||''));});return result;}
 /* V69 – Only fetch file metadata for a visible KD list row, never file bytes.
  * The existing HS12_FILE_LIST / GET endpoints enforce project and record access.
@@ -6225,7 +6231,12 @@ function HS12_V69_flush(){
  }
 }
 function drawList(){var rows=filtered(),schema=cat(),head=$('hs12-table-head'),body=$('hs12-table-body');clear(head);clear(body);var tr=e('tr'),wide=S.scope!=='',warning=S.scope==='soon'||S.scope==='overdue';var isKDList=!wide&&S.type==='KD';var keys=wide?['Mã hồ sơ','Nhóm hồ sơ','Dự án','Tên hồ sơ','Tình trạng','Hạn / Cảnh báo','Thao tác']:['Mã hồ sơ','Tên hồ sơ'].concat(schema.filters.indexOf('Hệ thống')<0?['Hệ thống']:[]).concat(schema.filters.map(function(label){return isKDList&&label==='Hệ thống/Thiết bị'?'Tài liệu':label;})).concat(['Tình trạng','Hạn / Cảnh báo','Thao tác']);keys.forEach(function(k){tr.append(e('th','',k));});head.append(tr);HS12_V69_resetObserver();
- rows.slice(0,250).forEach(function(r){var t=e('tr');function cell(v){t.append(e('td','',v===undefined||v===null||v===''?'—':v));}cell(r.code);if(wide){cell(r.typeName||CONFIG.categories.find(function(x){return x.code===r.type;})?.name||r.type);cell(r.project);cell(r.title);cell(r.status);}else{cell(r.title);if(schema.filters.indexOf('Hệ thống')<0)cell(r.system);schema.filters.forEach(function(label){if(isKDList&&label==='Hệ thống/Thiết bị'){var docCell=e('td','hs12-doc-cell'),host=e('div','hs12-doc-list');docCell.append(host);t.append(docCell);HS12_V69_bindDocuments(r,host);}else{var field=schema.fields.find(function(x){return x.label===label;});cell(field?hs12DetailValue(r,field):'');}});cell(r.status);}var a=e('td');a.append(e('span','hs12-tag '+(r.expiryState||''),r.alert||r.expiryDate||'—'));t.append(a);var td=e('td'),b=e('button','hs12-action','Xem / Sửa');b.type='button';b.onclick=function(){openForm(r.id);};td.append(b);t.append(td);body.append(t);});$('hs12-empty').hidden=rows.length>0;$('hs12-list-count').textContent=rows.length+' hồ sơ'+(S.records.length>800?' · có giới hạn tải':'');$('hs12-list-title').textContent=S.scope==='all'?'Danh sách: Tất cả hồ sơ':warning?(S.scope==='soon'?'Danh sách: HS 30 ngày hết hạn':'Danh sách: HS Quá hạn'):'Danh sách: '+schema.name;var add=$('hs12-new'),allProjects=sc().project==='ALL';
+ rows.slice(0,250).forEach(function(r){var t=e('tr');function cell(v){t.append(e('td','',v===undefined||v===null||v===''?'—':v));}cell(r.code);if(wide){cell(r.typeName||CONFIG.categories.find(function(x){return x.code===r.type;})?.name||r.type);cell(r.project);cell(r.title);cell(r.status);}else{cell(r.title);if(schema.filters.indexOf('Hệ thống')<0)cell(r.system);schema.filters.forEach(function(label){if(isKDList&&label==='Hệ thống/Thiết bị'){var docCell=e('td','hs12-doc-cell'),host=e('div','hs12-doc-list');docCell.append(host);t.append(docCell);HS12_V69_bindDocuments(r,host);}else{var field=schema.fields.find(function(x){return x.label===label;});if(isKDList&&field&&field.key==='f07'){
+  var unit=HS12_V79_unitName(r);
+  var unitCell=e('td','hs12-v79-unit');
+  unitCell.append(e('span',unit?'':'hs12-v79-unit-missing',unit||'Chưa cập nhật'));
+  t.append(unitCell);
+ }else cell(field?hs12DetailValue(r,field):'');}});cell(r.status);}var a=e('td');a.append(e('span','hs12-tag '+(r.expiryState||''),r.alert||r.expiryDate||'—'));t.append(a);var td=e('td'),b=e('button','hs12-action','Xem / Sửa');b.type='button';b.onclick=function(){openForm(r.id);};td.append(b);t.append(td);body.append(t);});$('hs12-empty').hidden=rows.length>0;$('hs12-list-count').textContent=rows.length+' hồ sơ'+(S.records.length>800?' · có giới hạn tải':'');$('hs12-list-title').textContent=S.scope==='all'?'Danh sách: Tất cả hồ sơ':warning?(S.scope==='soon'?'Danh sách: HS 30 ngày hết hạn':'Danh sách: HS Quá hạn'):'Danh sách: '+schema.name;var add=$('hs12-new'),allProjects=sc().project==='ALL';
  add.disabled=!allProjects&&!allowed();
  add.title=allProjects?'Chọn một dự án cụ thể để thêm hồ sơ':allowed()?'Thêm hồ sơ mới':'Tài khoản chưa có quyền thêm hồ sơ trong dự án này';}
 function showList(){S.formOpen=false;$('hs12-list-view').hidden=false;$('hs12-form-view').hidden=true;$('hs12-new').hidden=false;}
@@ -6391,7 +6402,15 @@ async function openForm(id){if(!live())return;var record=null;
  $('hs12-project').value=record?.project||document.getElementById('activeProject')?.selectedOptions?.[0]?.textContent||sc().project;
  $('hs12-form-title').textContent=(record?(S.editable?'Xem / Sửa':'Xem hồ sơ – chỉ đọc'):'Thêm')+' – '+cat().name;
  $('hs12-delete').hidden=!record||!S.editable;$('hs12-save').hidden=!S.editable;
- $('hs12-revision').required=['BV','QT'].includes(S.type);$('hs12-asset').required=S.type==='TS';var inputs=ROOT.querySelectorAll('#hs12-form input,#hs12-form select,#hs12-form textarea');inputs.forEach(function(n){if(n.id==='hs12-project'||n.id==='hs12-type')return;n.disabled=!S.editable;});$('hs12-file-upload').disabled=!record||!S.editable;
+ $('hs12-revision').required=['BV','QT'].includes(S.type);$('hs12-asset').required=S.type==='TS';
+ /* KD f07 has always been the inspected/inspection agency in the existing schema. */
+ var kdUnit=$('hs12-extra-f07');
+ if(kdUnit&&S.type==='KD'){
+  kdUnit.required=!!S.editable;
+  kdUnit.placeholder=hs12KDSelected($('hs12-extra-f02')?.value||'',record)==='Kiểm định'?'Nhập tên đơn vị kiểm định':'Nhập tên đơn vị kiểm tra';
+  kdUnit.title='Tên đơn vị thực hiện theo hồ sơ hoặc biên bản thực tế';
+ }
+ var inputs=ROOT.querySelectorAll('#hs12-form input,#hs12-form select,#hs12-form textarea');inputs.forEach(function(n){if(n.id==='hs12-project'||n.id==='hs12-type')return;n.disabled=!S.editable;});$('hs12-file-upload').disabled=!record||!S.editable;
  if(S.editable)await loadStaff();if(record&&record.owner){var own=$('hs12-owner');if(!Array.from(own.options).some(function(o){return o.value===record.owner;}))option(own,record.owner,record.owner);own.value=record.owner;}
  /* HS12 R6: do not clear dirty here after async staff lookup; users may have started typing. */if(record){await loadFiles();}else{S.fileRows=[];drawFiles();}$('hs12-scroll').scrollTop=0;
  if(!S.editable)msg('Chế độ chỉ xem theo quyền dự án.');
@@ -6412,7 +6431,7 @@ async function commitSave(){if(S.saving)return;
  function returnToField(field,message){S.policy=policy;cancelConfirm();msg(message,true);if(field){$('hs12-scroll').scrollTop=Math.max(0,field.getBoundingClientRect().top-$('hs12-scroll').getBoundingClientRect().top+$('hs12-scroll').scrollTop-110);try{field.focus({preventScroll:true});field.reportValidity();}catch(_){field.focus();}}}
  if(!form.checkValidity()){
   var invalid=Array.from(form.querySelectorAll('input,select,textarea')).find(function(el){return el.willValidate&&!el.checkValidity();});
-  return returnToField(invalid,'Vui lòng nhập đủ thông tin bắt buộc trước khi lưu hồ sơ.');
+  return returnToField(invalid,invalid?.id==='hs12-extra-f07'?'Vui lòng nhập tên Đơn vị kiểm tra/kiểm định theo hồ sơ gốc trước khi lưu.':'Vui lòng nhập đủ thông tin bắt buộc trước khi lưu hồ sơ.');
  }
  var current=sc(),payload=collect();payload.policy=policy;
  if(policy.hasExpiry&&!payload.common.expiryDate){return returnToField($('hs12-expiry'),'Hồ sơ có thời hạn cần nhập Ngày hết hạn / Rà soát trước khi lưu.');}
