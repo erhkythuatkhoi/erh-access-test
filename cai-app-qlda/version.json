@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-v84-hs12-v83-tb01-button-colors-20261204",
-  "sourceAppBuild": "QLDA_V84_HS12_V83_TB01_BUTTON_COLORS_TEST_20261204",
-  "uiSha256": "aeee1b2e37051896dfb0db6fdaeb10b4cbfbbb3a68ee5ab58f30227134b5f3e2",
+  "release": "qlda-v84-hs12-fullscreen-file-preview-20261204",
+  "sourceAppBuild": "QLDA_V84_HS12_XEM_TAI_LIEU_TOAN_MAN_HINH_20261204",
+  "uiSha256": "c309884ad9d6d2e3df61456d28925775600592ab467c38ebe0d06ba205df920a",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "V84 TB01 button colors only, based on user V83 Index/Git separately. Active Bật/Tắt dark blue, inactive and Đóng light blue; existing aria-pressed state and all notification logic preserved. HS12 V83 and other code unchanged. TEST."
+  "note": "V84 HS12 CSS only: view file preview dialog fills available browser/PWA viewport; PDF/image viewer occupies body; Tải/Đóng anchored at bottom. Based on exact V83 local files; no GS/API/KT01/BC02/TB01 changes. TEST only."
 }
