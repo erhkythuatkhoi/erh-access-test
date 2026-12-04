@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-v78-hs12-v77-tb01-v8a-badge-fix-20261204",
-  "sourceAppBuild": "QLDA_V78_HS12_V77_TB01_V8A_BADGE_FIX_TEST_20261204",
-  "uiSha256": "c0faa5ad0e1b8cd5258a4f2c9ed3b3d838281cd0a9d3b98fb0138c82a9fbf600",
+  "release": "qlda-v84-hs12-v83-tb01-button-colors-20261204",
+  "sourceAppBuild": "QLDA_V84_HS12_V83_TB01_BUTTON_COLORS_TEST_20261204",
+  "uiSha256": "aeee1b2e37051896dfb0db6fdaeb10b4cbfbbb3a68ee5ab58f30227134b5f3e2",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "Git merge based on user-provided V77 HS12 preview dialog scope fix (base SHA256 0298a8ad6c456f0935459bed76acb4c79d5797b8e0b38b30f7f7df9c7b820136). Replace only TB01 UI block with V8A badge reconciliation and build meta; all other bytes preserved. Requires V8A GAS/Worker. TEST only; no bridge/sw.js change."
+  "note": "V84 TB01 button colors only, based on user V83 Index/Git separately. Active Bật/Tắt dark blue, inactive and Đóng light blue; existing aria-pressed state and all notification logic preserved. HS12 V83 and other code unchanged. TEST."
 }
