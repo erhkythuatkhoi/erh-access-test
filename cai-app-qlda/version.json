@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-v84-hs12-fullscreen-file-preview-20261204",
-  "sourceAppBuild": "QLDA_V84_HS12_XEM_TAI_LIEU_TOAN_MAN_HINH_20261204",
-  "uiSha256": "c309884ad9d6d2e3df61456d28925775600592ab467c38ebe0d06ba205df920a",
+  "release": "qlda-v85-hs12-v83-tb01-push-speed-test-20261204",
+  "sourceAppBuild": "QLDA_V85_HS12_V83_TB01_PUSH_SPEED_TEST_20261204",
+  "uiSha256": "1f2287b32121be65804c88e9463a59338e61711ecdca7485d7b3c712d77b4f33",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "V84 HS12 CSS only: view file preview dialog fills available browser/PWA viewport; PDF/image viewer occupies body; Tải/Đóng anchored at bottom. Based on exact V83 local files; no GS/API/KT01/BC02/TB01 changes. TEST only."
+  "note": "V85 based on V84 separately for Index/Git. TB01 reuse active service worker, skip redundant device-status for new local subscription, short-lived authenticated endpoint status cache, immediate pending message, non-sensitive timing log. Preserve server API, permission and native badge logic. TEST."
 }
