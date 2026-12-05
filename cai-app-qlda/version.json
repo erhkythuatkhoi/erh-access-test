@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-v89-hs12-expiry-validation-from-user-v88-20261205",
-  "sourceAppBuild": "QLDA_V89_HS12_EXPIRY_VALIDATION_USER_V88_TD01_TB01_PRESERVED_20261205",
-  "uiSha256": "4343fcea7b0e68e9339be973ac0afaf636b3aff71eb37c4f579974b21e3b8e7e",
+  "release": "qlda-v90-kt01-bien-ban-danh-muc-dang-dong-20261205",
+  "sourceAppBuild": "QLDA_V90_KT01_REPORT_LINES_FROM_V89_20261205",
+  "uiSha256": "2c9eb74c5e25e8c9816d68425cfa7d059b1805ebf323dbef692432ff777296f7",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "V89: based exactly on user supplied V88 UI SHA 2a86ad21; HS12 only: preflight hasExpiry vs common expiry date, mirror KD f10 certificate expiry only if common expiry blank; retain TD01 V88 TB01 and all other modules. No GS/Bridge change. TEST only."
+  "note": "KT01 V90 display+isolated print: numbered checklist items; FAIL 4 lines; PASS note only; NA/UNSET status; thin separator; preserve report meta, totals, 3 signatures, filters and other modules. Based on V89 user tested source; TEST only."
 }
