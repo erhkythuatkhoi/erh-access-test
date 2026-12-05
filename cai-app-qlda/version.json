@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-v92-hs12-required-focus-from-v91-20261205",
-  "sourceAppBuild": "QLDA_V92_HS12_REQUIRED_FOCUS_KEEP_V91_KT01_20261205",
-  "uiSha256": "5f36421af10172388db8064b67cd7fd48c66f8b8e70efdd5699d916c28bd265a",
+  "release": "qlda-v93-td01-native-file-picker-20261205",
+  "sourceAppBuild": "QLDA_V93_TD01_NATIVE_FILE_PICKER_PWA_KEEP_V92_HS12_V91_KT01_20261205",
+  "uiSha256": "67895a3bdb12d3152645f267255192bed8b560dd341eda5b26943b6785789ce9",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "Based exactly on previous V91 ZIP. HS12 only: focus first genuinely mandatory missing field, expand optional details if conditional field required; remove spurious revision/asset mandatory flags; preserve KD inspection unit and NL classification requirement with visible star. KT01 V91, TD01, TB01, GS unchanged. TEST."
+  "note": "Based on V92 exact uploaded release. TD01 only: browser-native label/file selection replacing synthetic click on hidden input; visible chosen-file feedback; upload still on Save draft/Submit. V92 HS12, V91 KT01, TB01, GS, Bridge, data unchanged. TEST only."
 }
