@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-v87-hs12-staged-files-save-draft-20261205",
-  "sourceAppBuild": "QLDA_V87_HS12_LUU_NHAP_CHON_FILE_TRUOC_LUU_TU_V86_20261205",
-  "uiSha256": "ae7730403db4cb79f7063c599b4ffee0e0d745f8fde373b41811af8c37f58858",
+  "release": "qlda-v88-hs12-v87-td01-send-report-20261205",
+  "sourceAppBuild": "QLDA_V88_HS12_V87_TB01_V85_TD01_SEND_REPORT_TEST_20261205",
+  "uiSha256": "2a86ad21aa30e048b904ff3735de0ac65ae3995d9e2bd7634173b83407919bc5",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "HS12 only: staged files before first save, save draft via existing HS12_SAVE Nhap status, persist record then sequential upload and retry failed files; preserve TB01 and other modules; no GS change. TEST."
+  "note": "User HS12 V87 source preserved. Merge TD01 V86 project selection gate and V87 shared send/save handler, validation and retry; TB01 V85 unchanged. Git TEST only; no GS or data change."
 }
