@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-v93-td01-native-file-picker-20261205",
-  "sourceAppBuild": "QLDA_V93_TD01_NATIVE_FILE_PICKER_PWA_KEEP_V92_HS12_V91_KT01_20261205",
-  "uiSha256": "67895a3bdb12d3152645f267255192bed8b560dd341eda5b26943b6785789ce9",
+  "release": "qlda-v94-td01-draft-view-file-picker-20261205",
+  "sourceAppBuild": "QLDA_V94_TD01_DRAFT_VIEW_TO_EDIT_FILE_PICKER_20261205",
+  "uiSha256": "424b75c6bea56afe9b7f7295f040a55ef542ef13e8d3cc067753c4a2db15cbee",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "Based on V92 exact uploaded release. TD01 only: browser-native label/file selection replacing synthetic click on hidden input; visible chosen-file feedback; upload still on Save draft/Submit. V92 HS12, V91 KT01, TB01, GS, Bridge, data unchanged. TEST only."
+  "note": "V93 base, TD01 only: read-only draft: clicking file selection switches to Edit before opening file picker; explicit save required; original GS and other modules unchanged. TEST."
 }
