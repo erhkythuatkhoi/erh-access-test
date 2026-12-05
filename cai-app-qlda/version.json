@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-v91-kt01-report-template2-margin25mm-user-v90-20261205",
-  "sourceAppBuild": "QLDA_V91_KT01_REPORT_LIST_LINES_A4_25MM_FROM_USER_TD01_V90_20261205",
-  "uiSha256": "f3cd650f3df9ee0cec1bdb907223b4699f3b7ff97ac71e61a61ddf8c46924f02",
+  "release": "qlda-v92-hs12-required-focus-from-v91-20261205",
+  "sourceAppBuild": "QLDA_V92_HS12_REQUIRED_FOCUS_KEEP_V91_KT01_20261205",
+  "uiSha256": "5f36421af10172388db8064b67cd7fd48c66f8b8e70efdd5699d916c28bd265a",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "Based exactly on user qlda-ui-v8(8).html + version(7).json; preserve TD01 all account, HS12, TB01; only KT01 Xem/In report: vertical numbered checklist and separators; A4 portrait 25mm sides, 15mm vertical margins. No GS/DB/Bridge changed. TEST."
+  "note": "Based exactly on previous V91 ZIP. HS12 only: focus first genuinely mandatory missing field, expand optional details if conditional field required; remove spurious revision/asset mandatory flags; preserve KD inspection unit and NL classification requirement with visible star. KT01 V91, TD01, TB01, GS unchanged. TEST."
 }
