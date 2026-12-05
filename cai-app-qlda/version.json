@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-v88-hs12-v87-td01-send-report-20261205",
-  "sourceAppBuild": "QLDA_V88_HS12_V87_TB01_V85_TD01_SEND_REPORT_TEST_20261205",
-  "uiSha256": "2a86ad21aa30e048b904ff3735de0ac65ae3995d9e2bd7634173b83407919bc5",
+  "release": "qlda-v89-hs12-expiry-validation-from-user-v88-20261205",
+  "sourceAppBuild": "QLDA_V89_HS12_EXPIRY_VALIDATION_USER_V88_TD01_TB01_PRESERVED_20261205",
+  "uiSha256": "4343fcea7b0e68e9339be973ac0afaf636b3aff71eb37c4f579974b21e3b8e7e",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "User HS12 V87 source preserved. Merge TD01 V86 project selection gate and V87 shared send/save handler, validation and retry; TB01 V85 unchanged. Git TEST only; no GS or data change."
+  "note": "V89: based exactly on user supplied V88 UI SHA 2a86ad21; HS12 only: preflight hasExpiry vs common expiry date, mirror KD f10 certificate expiry only if common expiry blank; retain TD01 V88 TB01 and all other modules. No GS/Bridge change. TEST only."
 }

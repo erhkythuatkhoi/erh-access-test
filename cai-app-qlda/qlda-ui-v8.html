@@ -1,3 +1,4 @@
+<!-- HS12 V89 2026-12-05: precheck required expiry and mirror KD certificate expiry f10 only when general expiry is empty. Based exactly on uploaded V88 UI; other modules unchanged. -->
 <!-- QLDA V88 2026-12-05: merge TD01 V86 project gate and V87 report send patch into user HS12 V87; preserve HS12 and TB01 V85. TEST. -->
 <!-- HS12 V79 2026-12-04: display saved KD f07 inspection agency; highlight missing; require input on save. Based on user-supplied V78. -->
 <!-- QLDA V71 KT01: Them Dai dien Ban quan ly; metadata fileIds, Xem/In 3 chu ky; TEST 2026-12-03. -->
@@ -6579,12 +6580,23 @@ async function HS12_V87_uploadQueued(token,project,id){
  }
  return {uploaded:ok,failed:failed};
 }
+/* HS12 V89: inspection certificates contain a separate valid-until date (f10).
+   Only mirror it to the common expiry when the user chooses 'Co thoi han'
+   and has not already supplied a general expiry. Never overwrite manual input. */
+function HS12_V89_syncExpiryFromKD(){
+ if(S.type!=='KD')return false;
+ var common=$('hs12-expiry'),inspection=$('hs12-extra-f10');
+ if(!common||!inspection||common.value||!/^\d{4}-\d{2}-\d{2}$/.test(inspection.value||''))return false;
+ common.value=inspection.value;
+ return true;
+}
 async function commitSave(){
  if(S.saving)return;
  var draftMode=HS12_V87_draftMode;
  var policy=draftMode?{restricted:!!S.policy.restricted,hasExpiry:!!S.policy.hasExpiry}:
  {restricted:$('hs12-confirm-private').checked,hasExpiry:$('hs12-confirm-expiring').checked};
  var form=$('hs12-form');
+ if(policy.hasExpiry)HS12_V89_syncExpiryFromKD();
  function returnToField(field,message){S.policy=policy;cancelConfirm();msg(message,true);if(field){$('hs12-scroll').scrollTop=Math.max(0,field.getBoundingClientRect().top-$('hs12-scroll').getBoundingClientRect().top+$('hs12-scroll').scrollTop-110);try{field.focus({preventScroll:true});field.reportValidity();}catch(_){field.focus();}}}
  if(!draftMode&&!form.checkValidity()){
   var invalid=Array.from(form.querySelectorAll('input,select,textarea')).find(function(el){return el.willValidate&&!el.checkValidity();});
@@ -6599,7 +6611,7 @@ async function commitSave(){
  if(S.fileListLoading||HS12_V82_busy)return returnToField(null,'Danh sách tài liệu đang xử lý. Vui lòng thực hiện lại khi đã tải xong.');
  var current=sc(),payload=collect();payload.policy=policy;
  if(draftMode)payload.common.status='Nháp';
- if(policy.hasExpiry&&!payload.common.expiryDate){return returnToField($('hs12-expiry'),'Hồ sơ có thời hạn cần nhập Ngày hết hạn / Rà soát trước khi lưu.');}
+ if(policy.hasExpiry&&!payload.common.expiryDate){return returnToField($('hs12-expiry'),'Bạn đã chọn Có thời hạn. Hãy nhập Ngày hết hạn / Rà soát ở Thông tin chung (hoặc Ngày hết hạn kiểm định trong phần Kiểm định), sau đó bấm Lưu lại.');}
  S.saving=true;$('hs12-confirm-save').disabled=true;$('hs12-confirm-cancel').disabled=true;$('hs12-save').disabled=true;$('hs12-save-draft').disabled=true;drawFiles();
  msg(draftMode?'Đang lưu nháp và chuẩn bị tải tài liệu…':'Đang lưu hồ sơ và chuẩn bị tải tài liệu…');
  try{
@@ -6869,7 +6881,7 @@ $('hs12-new').onclick=function(){
  }
  if(!allowed()){msg('Tài khoản chưa được cấp quyền tạo hồ sơ tại dự án đã chọn.',true);return;}
  openForm(null);
-};$('hs12-refresh').onclick=function(){refresh(true);};$('hs12-kd-bienban').onclick=function(){hs12SetKDType('Biên bản',true);};$('hs12-kd-kiemdinh').onclick=function(){hs12SetKDType('Kiểm định',true);};$('hs12-form-close').onclick=async function(){if(S.saving)return;if(S.dirty&&!await window.QLVH_HS12_confirmLeave('Danh sách hồ sơ'))return;S.current=null;S.dirty=false;showList();drawFilters();drawList();};$('hs12-save').addEventListener('click',save);$('hs12-save-draft').addEventListener('click',function(){if(S.saving||!S.editable)return;HS12_V87_draftMode=true;void commitSave();});$('hs12-form').addEventListener('submit',save);$('hs12-confirm-cancel').onclick=cancelConfirm;$('hs12-confirm-save').onclick=commitSave;$('hs12-confirm-expiring').addEventListener('change',function(){ $('hs12-expiry-note').hidden=!this.checked; });$('hs12-confirm').addEventListener('cancel',function(ev){if(S.saving)ev.preventDefault();});$('hs12-delete').onclick=drop;$('hs12-file-add').onclick=HS12_V82_add;
+};$('hs12-refresh').onclick=function(){refresh(true);};$('hs12-kd-bienban').onclick=function(){hs12SetKDType('Biên bản',true);};$('hs12-kd-kiemdinh').onclick=function(){hs12SetKDType('Kiểm định',true);};$('hs12-form-close').onclick=async function(){if(S.saving)return;if(S.dirty&&!await window.QLVH_HS12_confirmLeave('Danh sách hồ sơ'))return;S.current=null;S.dirty=false;showList();drawFilters();drawList();};$('hs12-save').addEventListener('click',save);$('hs12-save-draft').addEventListener('click',function(){if(S.saving||!S.editable)return;HS12_V87_draftMode=true;void commitSave();});$('hs12-form').addEventListener('submit',save);$('hs12-confirm-cancel').onclick=cancelConfirm;$('hs12-confirm-save').onclick=commitSave;$('hs12-confirm-expiring').addEventListener('change',function(){ $('hs12-expiry-note').hidden=!this.checked; if(this.checked)HS12_V89_syncExpiryFromKD(); });$('hs12-confirm').addEventListener('cancel',function(ev){if(S.saving)ev.preventDefault();});$('hs12-delete').onclick=drop;$('hs12-file-add').onclick=HS12_V82_add;
 ROOT.querySelectorAll('#hs12-form input,#hs12-form select,#hs12-form textarea').forEach(function(n){n.addEventListener('change',function(){if(n.id!=='hs12-file-picker'&&n.id!=='hs12-file-name')S.dirty=true;});n.addEventListener('input',function(){if(n.id!=='hs12-file-picker'&&n.id!=='hs12-file-name')S.dirty=true;});});
 window.QLVH_HS12_dirty=function(){return ROOT.classList.contains('active')&&S.formOpen&&(S.dirty||HS12_V82_drafts.length>0||HS12_V82_edits.size>0);};
 new MutationObserver(sync).observe(ROOT,{attributes:true,attributeFilter:['class']});new MutationObserver(function(){if(document.getElementById('application')?.classList.contains('hidden'))sync();}).observe(document.getElementById('application'),{attributes:true,attributeFilter:['class']});document.getElementById('activeProject')?.addEventListener('change',function(){setTimeout(sync,15);});
