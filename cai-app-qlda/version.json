@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-v85-hs12-v83-tb01-push-speed-test-20261204",
-  "sourceAppBuild": "QLDA_V85_HS12_V83_TB01_PUSH_SPEED_TEST_20261204",
-  "uiSha256": "1f2287b32121be65804c88e9463a59338e61711ecdca7485d7b3c712d77b4f33",
+  "release": "qlda-v87-hs12-staged-files-save-draft-20261205",
+  "sourceAppBuild": "QLDA_V87_HS12_LUU_NHAP_CHON_FILE_TRUOC_LUU_TU_V86_20261205",
+  "uiSha256": "ae7730403db4cb79f7063c599b4ffee0e0d745f8fde373b41811af8c37f58858",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "V85 based on V84 separately for Index/Git. TB01 reuse active service worker, skip redundant device-status for new local subscription, short-lived authenticated endpoint status cache, immediate pending message, non-sensitive timing log. Preserve server API, permission and native badge logic. TEST."
+  "note": "HS12 only: staged files before first save, save draft via existing HS12_SAVE Nhap status, persist record then sequential upload and retry failed files; preserve TB01 and other modules; no GS change. TEST."
 }
