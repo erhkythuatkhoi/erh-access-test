@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": "ERH_QLVH_DU_AN_TEST",
-  "release": "qlda-v90-kt01-bien-ban-danh-muc-dang-dong-20261205",
-  "sourceAppBuild": "QLDA_V90_KT01_REPORT_LINES_FROM_V89_20261205",
-  "uiSha256": "2c9eb74c5e25e8c9816d68425cfa7d059b1805ebf323dbef692432ff777296f7",
+  "release": "qlda-v91-kt01-report-template2-margin25mm-user-v90-20261205",
+  "sourceAppBuild": "QLDA_V91_KT01_REPORT_LIST_LINES_A4_25MM_FROM_USER_TD01_V90_20261205",
+  "uiSha256": "f3cd650f3df9ee0cec1bdb907223b4699f3b7ff97ac71e61a61ddf8c46924f02",
   "releaseMode": "GIT_SOURCE_SYNC_TEST",
   "deployedVersion": null,
-  "note": "KT01 V90 display+isolated print: numbered checklist items; FAIL 4 lines; PASS note only; NA/UNSET status; thin separator; preserve report meta, totals, 3 signatures, filters and other modules. Based on V89 user tested source; TEST only."
+  "note": "Based exactly on user qlda-ui-v8(8).html + version(7).json; preserve TD01 all account, HS12, TB01; only KT01 Xem/In report: vertical numbered checklist and separators; A4 portrait 25mm sides, 15mm vertical margins. No GS/DB/Bridge changed. TEST."
 }
